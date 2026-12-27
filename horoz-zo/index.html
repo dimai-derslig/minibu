@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>3D Gözlüklü Horoz ZO</title>
+<link rel="icon" href="kr/zo_dur.webp">
+<link rel="stylesheet" href="stil.css">
+<script>if(parent!==window)document.documentElement.className="gomulu";</script>
+<style>.gomulu,.gomulu body{background:transparent}.gomulu main{display:none}.gomulu dialog::backdrop{background:transparent}</style>
+</head>
+<body>
+<main>
+  <header class="kapak">
+    <img src="gorsel/kapak.webp" alt="3D Gözlüklü Horoz ZO kitabının kapağı">
+    <div>
+      <h1>3D Gözlüklü Horoz ZO</h1>
+      <p>Kitabını eline al, ZO ile yola çıkalım. Kitabı açmadan önce, okurken ve bitirince yapacakların burada.</p>
+      <nav aria-label="Bölümler">
+        <a href="#once" style="--r:var(--mavi)"><small>Kitaptan önce</small>Merak et</a>
+        <a href="#sira" style="--r:var(--ibik)"><small>Okurken</small>Satır arasında keşfet</a>
+        <a href="#sonra" style="--r:var(--yesil)"><small>Kitap bitince</small>Kitapla iz bırak</a>
+      </nav>
+    </div>
+  </header>
+  <section id="once" class="bol once"><h2>Merak et</h2><p class="giris">Kitabı daha açma. Önce kapağa bak, sesleri dinle, kelimelerle tanış.</p><div class="kartlar" id="b1"></div></section>
+  <section id="sira" class="bol sira"><h2>Satır arasında keşfet</h2><p class="giris">Kitabını oku. Ayraçtaki sayfayı bitirince buraya gel, etkinliğini aç, sonra okumaya devam et.</p><div class="kartlar" id="b2"></div></section>
+  <section id="sonra" class="bol sonra"><h2>Kitapla iz bırak</h2><p class="giris">Kitap bitti. Şimdi hikâyeyi sıraya diz, karneni tut, kendi fikrini yaz.</p><div class="kartlar" id="b3"></div></section>
+  <footer><p><b>3D Gözlüklü Horoz ZO</b><br>Yazan: Yasemin Tuzcu Şahin<br>Resimleyen: Selçuk Ören</p></footer>
+</main>
+<dialog id="pencere" aria-labelledby="p-bas">
+  <div class="p-ust"><h2 id="p-bas"></h2><button type="button" id="p-kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="p-ic"></div>
+</dialog>
+<div id="basim"></div>
+<script src="veri.js"></script>
+<script src="kitap.js"></script>
+<script src="etkinlik.js"></script>
+<script src="gomulu.js"></script>
+</body>
+</html>

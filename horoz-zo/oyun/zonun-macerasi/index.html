@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZO’nun Macerası</title>
+<link rel="stylesheet" href="style.css">
+<style id="zo-loader-v2-kritik">
+.zo-loader[data-zo-loader="zo-loader-v2"]{position:absolute;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;gap:14px;box-sizing:border-box;background:#fff;opacity:1;animation:zoLoaderGuvenlikAgi .35s ease 8s forwards}
+.zo-loader[data-zo-loader="zo-loader-v2"].zo-loader-js{animation:none}
+.zo-loader[data-zo-loader="zo-loader-v2"].zo-loader-cik{opacity:0;pointer-events:none;transition:opacity .35s ease}
+.zo-loader[data-zo-loader="zo-loader-v2"]>span{display:block;width:18px;height:18px;border-radius:50%;background:#D93A1C;animation:zoLoaderNokta 1.05s ease-in-out infinite both}
+.zo-loader[data-zo-loader="zo-loader-v2"]>span:nth-child(2){animation-delay:.16s}
+.zo-loader[data-zo-loader="zo-loader-v2"]>span:nth-child(3){animation-delay:.32s}
+@keyframes zoLoaderNokta{0%,80%,100%{transform:scale(.5);opacity:.3}40%{transform:scale(1);opacity:1}}
+@keyframes zoLoaderGuvenlikAgi{to{opacity:0;visibility:hidden;pointer-events:none}}
+</style>
+<style>@font-face{font-family:Grandstander;src:url(../../font/grandstander-latin-ext-wght-normal.woff2);font-weight:100 900;unicode-range:U+0100-02FF,U+1E00-1EFF}@font-face{font-family:Grandstander;src:url(../../font/grandstander-latin-wght-normal.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+2000-206F}body{font-family:Grandstander,system-ui,sans-serif}.hm-gorev{font-size:21px!important;max-width:760px!important;white-space:normal!important}.hm-gorev.acik{left:47%}</style></head>
+<body>
+<div class="hm-kap" id="hmKap" data-dl-app data-zo-loader-kok="1" tabindex="0">
+  <canvas class="hm-tuval" id="hmTuval" aria-label="ZO’nun Macerası oyun sahnesi"></canvas>
+  <div class="hm-stage" id="hmStage">
+    <button class="hm-yardim" id="hmYardim" type="button" aria-label="Oyunu duraklat, nasıl oynanır?">?</button>
+    <div class="hm-gorev" id="hmGorev" role="status" aria-live="polite"><b id="hmGorevBas"></b><span id="hmGorevYazi"></span></div>
+    <div class="hm-ilerleme" id="hmIlerleme" aria-hidden="true"><div><div id="hmIlerlemeDolu"></div></div><span id="hmIlerlemeYazi"></span></div>
+    <div class="hm-tus hm-sol-tus">
+      <button type="button" class="hm-dug" data-tus="sol" aria-label="Sola yürü"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M25 8L12 20l13 12"/></svg></button>
+      <button type="button" class="hm-dug" data-tus="sag" aria-label="Sağa yürü"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M15 8l13 12-13 12"/></svg></button>
+    </div>
+    <div class="hm-tus hm-sag-tus">
+      <button type="button" class="hm-dug hm-ot" data-tus="ot" aria-label="Öt"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 16v8h6l8 6V10l-8 6z"/><path d="M28 14c2.5 3 2.5 9 0 12M32 10c5 5 5 15 0 20"/></svg><span>Öt</span></button>
+      <button type="button" class="hm-dug sari buyuk" data-tus="yukari" aria-label="Zıpla"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 25l12-13 12 13"/></svg><span>Zıpla</span></button>
+    </div>
+    <div class="hm-tost" id="hmTost" role="status" aria-live="polite"></div>
+    <div class="hm-perde" id="hmKart">
+      <div class="hm-kart">
+        <figure class="hm-sayfa"><img id="hmKartResim" alt=""><figcaption id="hmKartSayfa"></figcaption></figure>
+        <div class="hm-kart-yazi">
+          <div class="hm-kart-ust" id="hmKartUst"></div>
+          <h2 id="hmKartBas"></h2>
+          <p id="hmKartMetin"></p>
+          <p class="hm-kart-gorev" id="hmKartGorev"></p>
+          <button type="button" class="hm-devam" id="hmDevam"><span id="hmDevamYazi">Başlayalım</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="hm-perde" id="hmNasil">
+      <div class="hm-nasil-kart">
+        <button class="hm-kapat" id="hmNasilKapat" type="button" aria-label="Kapat ve devam et">×</button>
+        <div class="hm-durak" id="hmDurak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>Oyun duraklatıldı</div>
+        <h3>Nasıl oynanır?</h3>
+        <ol><li>ZO’yu <b>sol ve sağ</b> düğmeleriyle yürütelim. Klavyede ok tuşları da olur.</li><li><b>Zıpla</b> düğmesiyle balyaların ve sandıkların üstüne çıkalım. Ekrana dokunmak da zıplatır.</li><li>Uyuyan bir komşunun yanına gelince <b>Öt</b> düğmesine basalım. Klavyede Enter tuşu da öter.</li><li>Televizyon ışıklarına değersek ZO biraz sersemler, sonra yoluna devam eder.</li></ol>
+        <p class="hm-nasil-ek">Bu oyunda puan yoktur. Kitabın 5, 14 ve 40. sayfalarını okuyarak ZO’nun macerasını hatırlayabiliriz.</p>
+        <button type="button" class="hm-devam" id="hmNasilDevam"><span>Oyuna devam et</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l8 7-8 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="zo-loader" data-zo-loader="zo-loader-v2"><span></span><span></span><span></span></div>
+</div>
+<script src="oyun.js"></script>
+</body>
+</html>
