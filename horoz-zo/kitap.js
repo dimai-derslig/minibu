@@ -72,10 +72,10 @@ function sesKaydi(k){                                                           
 }
 var KAYIT='<div class="kayit"><button type="button" class="git" data-kayit="1" style="--r:var(--mavi)">Sesli anlat</button><p class="sure"></p><p class="geri" role="status"></p></div>';
 function sorular(){
-  var n=0,puan={},Q=V.soru;Z.ac("Kitap sonu soruları","");
+  var n=0,puan={},cv=[],Q=V.soru;Z.ac("Kitap sonu soruları","");
   function goster(){
     var q=Q[n],k=$("p-ic");k.innerHTML='<p class="beceri">'+esc(q.b)+", soru "+(n+1)+" / "+Q.length+'</p><div id="q"></div><div class="alt"><span></span><button type="button" class="git" data-sonra="1">'+(n===Q.length-1?"Sonucu gör":"Sonraki soru")+"</button></div>";
-    var y=$("q");function bitti(d){var p=puan[q.b]=puan[q.b]||[0,0];p[1]++;if(d)p[0]++;}
+    var y=$("q");function bitti(d,sec){cv[n]={ok:!!d,c:sec};var p=puan[q.b]=puan[q.b]||[0,0];p[1]++;if(d)p[0]++;}
     tik=null;
     if(q.t==="esle")esle(y,q,bitti);else if(q.t==="sirala")sirala(y,q,bitti);else if(q.t==="bosluk")bosluk(y,q,bitti);
     else if(q.t==="yazi")y.innerHTML='<label class="soru" for="yz" style="display:block">'+esc(q.s)+'</label><textarea id="yz" maxlength="100" aria-describedby="yzn">'+esc(K.sonyazi||"")+'</textarea><p class="sayac" id="yzn"></p>',($("yz").oninput=function(){$("yzn").textContent=$("yz").value.length+" / 100 karakter";})();
@@ -84,7 +84,7 @@ function sorular(){
     var t=tik;tik=function(b){if(b.dataset.sonra){var yz=$("yz");if(yz){K.sonyazi=yz.value.trim();sakla();}if(kayit)kayit.stop();n++;P.scrollTop=0;n<Q.length?goster():sonuc();}else if(b.dataset.kayit)sesKaydi(y);else if(t)t(b);};
   }
   function sonuc(){
-    var b=Object.keys(puan);if(b.length){K.puan=puan;sakla();tamam("sorular");}
+    var b=Object.keys(puan);if(b.length){K.puan=puan;K.cv=cv;sakla();tamam("sorular");}
     $("p-ic").innerHTML='<p class="soru">'+(b.length?"Okuma becerilerine göre sonuçların":"Henüz hiçbir soruyu yanıtlamadın.")+'</p><ul class="karne">'+b.map(function(x){return"<li><span>"+esc(x)+'</span><i style="--o:'+Math.round(puan[x][0]/puan[x][1]*100)+'%"></i><b>'+puan[x][0]+" / "+puan[x][1]+"</b></li>";}).join("")+'</ul><div class="alt"><button type="button" class="git" data-bas="1">Baştan çöz</button><button type="button" class="git" data-rapor="1" style="--r:var(--mavi)">Yanıtlarımı gör</button></div>';
     tik=function(b){if(b.dataset.bas)sorular();else if(b.dataset.rapor)Z.baslat("rapor");};
   }

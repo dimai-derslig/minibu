@@ -9,7 +9,7 @@
   P.addEventListener("close", function () {
     var a = K.acik || {}, l = Object.keys(SORU).filter(function (x) { return (a[x] || "").trim(); }).map(function (x) { return {s: SORU[x], yazi: a[x].trim()}; });
     if ((K.sonyazi || "").trim()) l.push({s: Z.V.soru.filter(function (q) { return q.t === "yazi"; })[0].s, yazi: K.sonyazi.trim()});
-    var m = {zo: "kapandi", yapildi: Object.keys(K.yapildi), acik: l, puan: K.puan !== sonPuan ? K.puan : null}; sonPuan = K.puan; yolla(m);
+    var m = {zo: "kapandi", yapildi: Object.keys(K.yapildi), acik: l, cv: K.puan !== sonPuan ? Array.from(K.cv, function (x) { return x || null; }) : null}; sonPuan = K.puan; yolla(m);
   });
   window.addEventListener("message", function (e) { if (e.source === window.parent && e.data && e.data.zoAc) ac(e.data.zoAc); });
   var h = /^#ac=([\w-]+)$/.exec(location.hash); if (h) ac(h[1]);
