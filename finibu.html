@@ -2698,4 +2698,26 @@ function ciz() {
 adres(); ciz();
 })();
 </script>
-</body></html>
+<!--mobil-menu--><style>
+@media(max-width:991.98px){header#main-header .mobile-menu-button :is(#menu-button,#menu-close-button){box-sizing:content-box;cursor:pointer;padding:12px;margin:-12px -12px -12px 4px}
+header#main-header .mobile-menu-button.acik #menu-button{display:none!important}header#main-header .mobile-menu-button.acik :is(#menu-close-button,#menu-close-overlay){display:block}nav#sidebar{transition:transform .2s}}
+</style>
+<script>
+/* Telefonda üç çizgili menü düğmesi (31.12.2026): yan menü ortak olduğu için bütün bölümlerde çalışır. */
+(function () {
+  "use strict";
+  var nav = document.getElementById("sidebar"), ac = document.getElementById("menu-button"), kapa = document.getElementById("menu-close-button"), arka = document.getElementById("menu-close-overlay");
+  if (!nav || !ac || !kapa || !arka) return;
+  function durum(acik) { nav.classList.toggle("opened", acik); ac.parentNode.classList.toggle("acik", acik); ac.setAttribute("aria-expanded", acik); }
+  [[ac, "Menüyü aç", true], [kapa, "Menüyü kapat", false]].forEach(function (x) {
+    function yap() { durum(x[2]); }
+    x[0].setAttribute("role", "button"); x[0].setAttribute("tabindex", "0"); x[0].setAttribute("aria-label", x[1]); x[0].setAttribute("aria-controls", "sidebar");
+    x[0].addEventListener("click", yap); x[0].addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); yap(); (x[2] ? kapa : ac).focus({preventScroll: true}); } });
+  });
+  arka.setAttribute("aria-label", "Menüyü kapat");
+  arka.addEventListener("click", function () { durum(false); });
+  nav.addEventListener("click", function (e) { var a = e.target.closest("a[href]"); if (a && /^#./.test(a.getAttribute("href"))) durum(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") durum(false); });
+  window.matchMedia("(min-width: 992px)").addEventListener("change", function (m) { if (m.matches) durum(false); });
+})();
+</script><!--/mobil-menu--></body></html>
