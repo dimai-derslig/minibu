@@ -3443,6 +3443,22 @@ html.kp-etk-acik,html.kp-etk-acik body{overflow:hidden}
 
 .kp-dash .kp-tek{grid-template-columns:minmax(0,1fr)}
 
+.pv-ac{position:fixed;left:158px;bottom:8px;z-index:100000;border:2px solid #6c5ce7;border-radius:999px;background:#fff;color:#4b3cc4;font:800 14px Nunito,sans-serif;padding:9px 14px;box-shadow:0 6px 18px rgba(40,30,120,.2);cursor:pointer;white-space:nowrap}
+.pv-ac:hover{background:#f1f0fd}.pv-ac:focus-visible,.pv button:focus-visible{outline:3px solid #e50069;outline-offset:2px}
+body:has(#kp[hidden]) .pv-ac{left:12px}
+@media(max-width:991px){.pv-ac{left:58px;width:42px;height:42px;padding:0;overflow:hidden;text-indent:11px;letter-spacing:24px}body:has(#kp[hidden]) .pv-ac{left:8px}}
+.pv{margin:auto;border:0;border-radius:18px;padding:24px;width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;color:#1f2937;font-family:Nunito,sans-serif;box-shadow:0 20px 50px rgba(17,24,39,.35)}
+.pv::backdrop{background:rgba(17,24,39,.45)}
+.pv h2{margin:0;font-size:22px;font-weight:800}.pv p{margin:6px 0 14px;color:#4b5563;font-size:15px}
+.pv-sec{display:block;width:100%;text-align:left;border:2px solid #d9d5f8;border-radius:14px;background:#fff;padding:14px 16px;margin:0 0 10px;cursor:pointer}.pv-sec:hover{border-color:#6c5ce7;background:#f8f7ff}
+.pv-sec b{display:block;font-size:17px;color:#4b3cc4}.pv-sec span{display:block;font-size:14px;line-height:1.45;color:#374151;margin-top:2px}
+.pv .pv-not{font-size:13px;margin:12px 0}.pv-vazgec{border:0;background:none;color:#4b5563;font-weight:800;font-size:15px;padding:10px 4px;text-decoration:underline;cursor:pointer}
+.kp-c-odev{margin:12px auto;max-width:560px;background:#e7f7ec;color:#12603a;border-radius:12px;padding:12px 16px;font-weight:800}
+.ko-h.ko-yok{background:#eef1f5;color:#4b5563}.ko-ogr-sec em{font-style:normal;font-size:12px;color:#4b3cc4;background:#efedfd;border-radius:6px;padding:1px 6px}
+.ko-durumlar li{flex-wrap:wrap}
+.ko-toast{width:max-content;box-sizing:border-box}.ko-toast .ko-link{white-space:nowrap}
+@media(max-width:640px){.ko-toast{width:calc(100vw - 24px);max-width:none;bottom:60px;flex-wrap:wrap;gap:8px 18px}.ko-toast>span{flex:1 0 100%}}
+
 </style>
 <div id="kp" class="kp">
 
@@ -3471,8 +3487,7 @@ html.kp-etk-acik,html.kp-etk-acik body{overflow:hidden}
     <div class="kp-rehber-alt">
       <label class="kp-sec"><input type="checkbox" id="kp-ipucu"> Doğru cevapları göster</label>
       <label class="kp-sec"><input type="checkbox" id="kp-hata-sim"> Kayıt hatası simüle et</label>
-      <button type="button" class="kp-link" id="kp-yeni-ogr">Yeni öğrenci (hiç kitap okumamış)</button>
-      <button type="button" class="kp-link" id="kp-sifirla">Demoyu sıfırla</button>
+      
     </div>
   </aside>
 
@@ -3779,6 +3794,7 @@ html.kp-etk-acik,html.kp-etk-acik body{overflow:hidden}
       <p id="kp-c-metin"></p>
       <div id="kp-c-rozet" class="kp-okundu" hidden>✓ Okundu</div>
       <div id="kp-c-yenirozet" class="kp-c-yenirozet" role="status" hidden></div>
+      <p id="kp-c-odev" class="kp-c-odev" role="status" hidden></p>
       <div id="kp-c-zen" class="kp-zen-acildi" hidden data-requirement="REQ-07">
         <strong>Yeni içerik açıldı:</strong> <span id="kp-c-zen-ad"></span>
       </div>
@@ -3938,7 +3954,18 @@ html.kp-etk-acik,html.kp-etk-acik body{overflow:hidden}
   <p id="an-canli" class="an-gizli" aria-live="polite"></p>
 </div>
 
+<button type="button" class="pv-ac" id="pv-ac" aria-haspopup="dialog" aria-label="Prototip verilerini sıfırla ya da örnek verileri getir">↺ Sıfırla / örnek veri</button>
+<dialog id="pv" class="pv" aria-labelledby="pv-bas">
+  <h2 id="pv-bas">Prototip verileri</h2>
+  <p id="pv-durum"></p>
+  <button type="button" class="pv-sec" data-pv="bos"><b>Sıfırla</b><span>Öğrenci, öğretmen, veli ve anaokulu ekranları boş başlar: okunan kitap, ödev, rozet ve sonuç olmaz. Kitaplar ve sınıf listesi kalır.</span></button>
+  <button type="button" class="pv-sec" data-pv="ornek"><b>Örnek verileri getir</b><span>Okunmuş kitaplar, verilmiş ödevler ve sınıf sonuçlarıyla baştan başlar.</span></button>
+  <p class="pv-not">İkisi de şu ana kadar yaptıklarını siler. Okul yönetimi, genel merkez, içerik ve kurum ekranları her zaman örnek verilerle açılır.</p>
+  <button type="button" class="pv-vazgec" data-pv="">Vazgeç</button>
+</dialog>
+
 <script>
+window.PROTO_BOS = /[?&]bos\b/.test(location.search);
 window.DIJITAL = {"kutuphane": {"sayfalar": ["dijital/kutuphane/s01.webp", "dijital/kutuphane/s02.webp", "dijital/kutuphane/s03.webp", "dijital/kutuphane/s04.webp", "dijital/kutuphane/s05.webp", "dijital/kutuphane/s06.webp", "dijital/kutuphane/s07.webp", "dijital/kutuphane/s08.webp", "dijital/kutuphane/s09.webp", "dijital/kutuphane/s10.webp", "dijital/kutuphane/s11.webp", "dijital/kutuphane/s12.webp", "dijital/kutuphane/s13.webp", "dijital/kutuphane/s14.webp", "dijital/kutuphane/s15.webp", "dijital/kutuphane/s16.webp", "dijital/kutuphane/s17.webp", "dijital/kutuphane/s18.webp", "dijital/kutuphane/s19.webp", "dijital/kutuphane/s20.webp", "dijital/kutuphane/s21.webp", "dijital/kutuphane/s22.webp", "dijital/kutuphane/s23.webp", "dijital/kutuphane/s24.webp", "dijital/kutuphane/s25.webp", "dijital/kutuphane/s26.webp", "dijital/kutuphane/s27.webp", "dijital/kutuphane/s28.webp", "dijital/kutuphane/s29.webp", "dijital/kutuphane/s30.webp", "dijital/kutuphane/s31.webp", "dijital/kutuphane/s32.webp", "dijital/kutuphane/s33.webp", "dijital/kutuphane/s34.webp", "dijital/kutuphane/s35.webp", "dijital/kutuphane/s36.webp"], "toplam": 36, "sorular": [{"b": "Bilgiyi Bulma", "s": "Nil kütüphanede nerede uyuyakaldı?", "c": ["Okuma salonundaki masada", "Pencere kenarındaki minderde", "Çocuk bölümündeki halıda", "Selma Hanım'ın masasında"], "d": 1}, {"b": "Bilgiyi Bulma", "s": "Kütüphaneci Hu'nun boynunda ne vardı?", "c": ["Mavi bir fular", "Kırmızı bir kurdele", "Küçük yeşil bir atkı", "Sarı bir kravat"], "d": 2}, {"b": "Bilgiyi Bulma", "s": "Kayıp Hayvanlar Ansiklopedisi'nin etiketi hangi rafı gösteriyordu?", "c": ["Hayvanlar Rafı", "Masallar Rafı", "Bilim Rafı", "Resimli Kitaplar Rafı"], "d": 0}, {"b": "Neden-Sonuç", "s": "Prensesin yolu neden dolaşmıştı?", "c": ["Ormanda büyük bir fırtına çıktığı için", "Prenses haritasını kaybettiği için", "Nil kapıyı yanlış açtığı için", "Sayfa katlandığı için kelimeler dolanmıştı"], "d": 3}, {"b": "Neden-Sonuç", "s": "Gümüş ışıklı kapı Nil için neden belirdi?", "c": ["Hu sihirli bir söz söylediği için", "Selma Hanım ışıkları yaktığı için", "Nil kitaplara özen gösterdiği için", "Saat on ikiyi vurduğu için"], "d": 2}, {"b": "Söz Anlamı", "s": "\"Kalbi hızla çarptı\" ifadesi Nil'in nasıl hissettiğini anlatır?", "c": ["Heyecanlı ve biraz korkmuş", "Çok yorgun ve uykulu", "Çok neşeli ve rahat", "Kızgın ve sinirli"], "d": 0}, {"b": "Olay Sırası", "s": "Aşağıdakilerden hangisi masal ormanına gitmeden hemen önce olmuştur?", "c": ["Nil prensesin sayfasını düzeltti", "Nil kütüphane kartı çıkardı", "Nil masal kitabını rafa yerleştirdi", "Nil ansiklopediyi taşıdı"], "d": 2}, {"b": "Olay Sırası", "s": "Aşağıdakilerden hangisi en son olmuştur?", "c": ["Hu kendini tanıttı", "Nil ansiklopediyi rafa koydu", "Nil cebinde tüy buldu", "Nil kütüphane kartı çıkarttı"], "d": 3}, {"b": "Çıkarım", "s": "Nil'in cebinde bulduğu kahverengi tüy neyi düşündürür?", "c": ["Gece yaşadıklarının gerçek olduğunu", "Selma Hanım'ın tüy sakladığını", "Kütüphanede kuş beslendiğini", "Tüyün bir kitaptan düştüğünü"], "d": 0}, {"b": "Ana Fikir", "s": "Bu masalın ana fikri nedir?", "c": ["Geceleri kütüphanede kalmak eğlencelidir", "Baykuşlar çok bilgedir", "Kitaplara özen göstermek yeni dünyaların kapısını açar", "Prensesler yardıma muhtaçtır"], "d": 2}], "zen": [{"tur": "Eşleştirme", "ad": "Kim, ne?", "icerik": {"oyun": "eslestirme", "h5pTur": "H5P.DersligHtmlBlock", "bolum": 0, "src": "dijital/etkinlik/blok.html?yol=kutuphane/eslestirme/"}}, {"tur": "Olay sıralama", "ad": "Olayları sıralayalım", "icerik": {"oyun": "siralama", "h5pTur": "H5P.DersligHtmlBlock", "bolum": 0, "src": "dijital/etkinlik/blok.html?yol=kutuphane/siralama/"}}, {"tur": "Doğru mu, yanlış mı?", "ad": "İfadeleri değerlendirelim", "icerik": {"oyun": "dogru-yanlis", "h5pTur": "H5P.DersligHtmlBlock", "bolum": 0, "src": "dijital/etkinlik/blok.html?yol=kutuphane/dogru-yanlis/"}}]}, "robot": {"sayfalar": ["dijital/robot/s01.webp", "dijital/robot/s02.webp", "dijital/robot/s03.webp", "dijital/robot/s04.webp", "dijital/robot/s05.webp", "dijital/robot/s06.webp", "dijital/robot/s07.webp", "dijital/robot/s08.webp", "dijital/robot/s09.webp", "dijital/robot/s10.webp", "dijital/robot/s11.webp", "dijital/robot/s12.webp", "dijital/robot/s13.webp", "dijital/robot/s14.webp", "dijital/robot/s15.webp", "dijital/robot/s16.webp", "dijital/robot/s17.webp", "dijital/robot/s18.webp", "dijital/robot/s19.webp", "dijital/robot/s20.webp", "dijital/robot/s21.webp", "dijital/robot/s22.webp", "dijital/robot/s23.webp", "dijital/robot/s24.webp", "dijital/robot/s25.webp", "dijital/robot/s26.webp", "dijital/robot/s27.webp", "dijital/robot/s28.webp", "dijital/robot/s29.webp", "dijital/robot/s30.webp"], "toplam": 30, "sorular": [{"b": "Bilgiyi Bulma", "s": "Ayşe, Pinpin'e hangi bitkinin tohumlarını verdi?", "c": ["Salatalık", "Biber", "Domates", "Havuç"], "d": 2}, {"b": "Bilgiyi Bulma", "s": "Pinpin'in bahçedeki salyangoz dostunun adı nedir?", "c": ["Gıcır", "Pinpin", "Deniz", "Yavaş"], "d": 0}, {"b": "Bilgiyi Bulma", "s": "Ayşe, Pinpin'in koluna ne taktı?", "c": ["Kova", "Defter", "Mezura", "Nem ölçer"], "d": 3}, {"b": "Neden-Sonuç", "s": "Filizlerin yaprakları neden sarardı?", "c": ["Pinpin onlara çok fazla su verdiği için", "Hiç su almadıkları için", "Salyangoz yedikleri için", "Çok güneş aldıkları için"], "d": 0}, {"b": "Neden-Sonuç", "s": "Köşedeki saksıdaki fide neden büyümüyordu?", "c": ["Hiç su verilmediği için", "Toprağı kuru olduğu için", "Ceviz ağacının gölgesinde güneş almadığı için", "Kelebek konduğu için"], "d": 2}, {"b": "Söz Anlamı", "s": "\"Filizler boyunlarını büktü\" ifadesi ne anlama gelir?", "c": ["Filizler hızla uzadı.", "Filizler öne doğru eğilip sarktı.", "Filizler çiçek açtı.", "Filizler yere düştü ve koptu."], "d": 1}, {"b": "Olay Sırası", "s": "Aşağıdakilerden hangisi hikâyede en son olmuştur?", "c": ["Pinpin saksıyı güneşli köşeye taşıdı.", "Pinpin defter tutmaya başladı.", "Ayşe, Pinpin'e nem ölçer taktı.", "Pinpin ilk domatesi Ayşe'ye verdi."], "d": 3}, {"b": "Olay Sırası", "s": "Pinpin, defter tutmaya başlamadan hemen önce ne yaptı?", "c": ["İlk çiçeği gördü.", "Her saat başı bitkileri ölçtü.", "Domatesleri kopardı.", "Tohumları ekti."], "d": 1}, {"b": "Çıkarım", "s": "Pinpin'in bitkileri her saat ölçmesinden ne anlaşılır?", "c": ["Ölçmeyi unuttuğu", "Bitkilerden korktuğu", "Sabırsız olduğu", "Ayşe'ye kızdığı"], "d": 2}, {"b": "Ana Fikir", "s": "Bu hikâyenin ana fikri nedir?", "c": ["Robotlar bahçede çalışamaz.", "Bitkiler büyümek için su, güneş ve sabır ister.", "Bitkilere ne kadar çok su verilirse o kadar iyidir.", "Salyangozlar bahçeye zarar verir."], "d": 1}], "zen": [{"tur": "Eşleştirme", "ad": "Kim, ne?", "icerik": {"oyun": "eslestirme", "h5pTur": "H5P.DersligHtmlBlock", "bolum": 0, "src": "dijital/etkinlik/blok.html?yol=robot/eslestirme/"}}, {"tur": "Olay sıralama", "ad": "Olayları sıralayalım", "icerik": {"oyun": "siralama", "h5pTur": "H5P.DersligHtmlBlock", "bolum": 0, "src": "dijital/etkinlik/blok.html?yol=robot/siralama/"}}, {"tur": "Doğru mu, yanlış mı?", "ad": "İfadeleri değerlendirelim", "icerik": {"oyun": "dogru-yanlis", "h5pTur": "H5P.DersligHtmlBlock", "bolum": 0, "src": "dijital/etkinlik/blok.html?yol=robot/dogru-yanlis/"}}]}, "sincap": {"sayfalar": ["dijital/sincap/s01.webp", "dijital/sincap/s02.webp", "dijital/sincap/s03.webp", "dijital/sincap/s04.webp", "dijital/sincap/s05.webp", "dijital/sincap/s06.webp", "dijital/sincap/s07.webp", "dijital/sincap/s08.webp", "dijital/sincap/s09.webp", "dijital/sincap/s10.webp", "dijital/sincap/s11.webp", "dijital/sincap/s12.webp", "dijital/sincap/s13.webp", "dijital/sincap/s14.webp", "dijital/sincap/s15.webp", "dijital/sincap/s16.webp", "dijital/sincap/s17.webp", "dijital/sincap/s18.webp", "dijital/sincap/s19.webp", "dijital/sincap/s20.webp", "dijital/sincap/s21.webp", "dijital/sincap/s22.webp", "dijital/sincap/s23.webp", "dijital/sincap/s24.webp", "dijital/sincap/s25.webp", "dijital/sincap/s26.webp"], "toplam": 26, "sorular": [{"b": "Bilgiyi Bulma", "s": "Kestane'nin bulduğu şemsiye hangi renkteydi?", "c": ["Mavi", "Sarı", "Kırmızı", "Yeşil"], "d": 2}, {"b": "Bilgiyi Bulma", "s": "Kestane'nin yuvası nerededir?", "c": ["Büyük bir ağacın kovuğunda", "Dere kenarında", "Çalının dibinde", "Yaşlı meşenin dalında"], "d": 0}, {"b": "Bilgiyi Bulma", "s": "Kestane'nin fındıklarını toplamasına kimler yardım etti?", "c": ["Diken ile Pamuk", "Diken ile Cik", "Rüzgâr ile Cik", "Pamuk ile Cik"], "d": 3}, {"b": "Neden-Sonuç", "s": "Kestane başta Diken'i neden şemsiyenin altına almadı?", "c": ["Diken'i hiç görmedi", "Şemsiyeyi kendisi bulduğu için onu paylaşmak istemedi", "Şemsiye çok büyüktü", "Diken ona kızgındı"], "d": 1}, {"b": "Neden-Sonuç", "s": "Kestane'nin yüzü neden kıpkırmızı oldu?", "c": ["Arkadaşları ıslanarak ona yardım ederken utandı", "Çok koştuğu için yoruldu", "Rüzgârdan üşüdü", "Kırmızı şemsiyeye baktı"], "d": 0}, {"b": "Söz Anlamı", "s": "\"Kestane'nin yüzü utançtan kıpkırmızı oldu\" cümlesi ne anlatır?", "c": ["Kestane çok korktu", "Kestane çok utandı", "Kestane çok kızdı", "Kestane çok yoruldu"], "d": 1}, {"b": "Olay Sırası", "s": "Aşağıdakilerden hangisi hikâyede ilk olmuştur?", "c": ["Dört arkadaş sapa sarıldı", "Gökkuşağı belirdi", "Kestane kırmızı şemsiyeyi buldu", "Şemsiye meşeye asıldı"], "d": 2}, {"b": "Olay Sırası", "s": "Fındıklar çamura yuvarlandıktan sonra aşağıdakilerden hangisi olmuştur?", "c": ["Kestane şemsiyeyi buldu", "Kestane Diken'e hayır dedi", "Kestane yuvasında uyandı", "Pamuk ile Cik fındıkları toplamaya yardım etti"], "d": 3}, {"b": "Çıkarım", "s": "Şemsiyenin meşe ağacına asılması nasıl yorumlanabilir?", "c": ["Kestane şemsiyeyi unutmuştur", "Kestane artık şemsiyeyi herkesle paylaşmak istiyor", "Şemsiye bozulmuştur", "Kestane şemsiyeden sıkılmıştır"], "d": 1}, {"b": "Ana Fikir", "s": "Bu hikâyenin ana fikri nedir?", "c": ["Sahip olduklarımızı paylaşınca hepimiz daha mutlu oluruz", "Şemsiyeler rüzgârda uçar", "Fındık toplamak zordur", "Yağmurda dışarı çıkılmaz"], "d": 0}], "zen": [{"tur": "Eşleştirme", "ad": "Kim, ne?", "icerik": {"oyun": "eslestirme", "h5pTur": "H5P.DersligHtmlBlock", "bolum": 0, "src": "dijital/etkinlik/blok.html?yol=sincap/eslestirme/"}}, {"tur": "Olay sıralama", "ad": "Olayları sıralayalım", "icerik": {"oyun": "siralama", "h5pTur": "H5P.DersligHtmlBlock", "bolum": 0, "src": "dijital/etkinlik/blok.html?yol=sincap/siralama/"}}, {"tur": "Doğru mu, yanlış mı?", "ad": "İfadeleri değerlendirelim", "icerik": {"oyun": "dogru-yanlis", "h5pTur": "H5P.DersligHtmlBlock", "bolum": 0, "src": "dijital/etkinlik/blok.html?yol=sincap/dogru-yanlis/"}}]}};
 Object.assign(window.DIJITAL, {"ornek-gokyuzu": {"sayfalar": [{"b": "Bulut", "m": "Bulut bulut, pamuk bulut,\nGökyüzünde yavaş yürür.\nBazen koyun, bazen tavşan,\nBakan çocuk neler görür!"}, {"b": "Yağmur", "m": "Tıp tıp tıp, cama vurur,\nYağmur bize şarkı söyler.\nToprak içer, çiçek güler,\nSusayan ağaç sevinir."}, {"b": "Güneş", "m": "Sabah olur, güneş doğar,\nAltın saçını tarar.\nIsıtır dağı, denizi,\nUyandırır hepimizi."}, {"b": "Ay ile Yıldız", "m": "Gece olur, ay çıkar,\nYıldızlara göz kırpar.\n“Uyu çocuk,” der usulca,\n“Sabah yine oynarsın.”"}], "toplam": 4, "sorular": [{"b": "Bilgiyi Bulma", "s": "“Bulut” şiirine göre bulut bazen nelere benziyor?", "c": ["Koyuna ve tavşana", "Kediye ve köpeğe", "Dağa ve denize", "Ağaca ve çiçeğe"], "d": 0}, {"b": "Bilgiyi Bulma", "s": "“Yağmur” şiirinde yağmur nereye vurur?", "c": ["Kapıya", "Cama", "Çatıya", "Şemsiyeye"], "d": 1}, {"b": "Neden-Sonuç", "s": "“Yağmur” şiirine göre ağaç neden sevinir?", "c": ["Güneş açtığı için", "Kuşlar dalına konduğu için", "Susadığı ve yağmur yağdığı için", "Yaprakları döküldüğü için"], "d": 2}, {"b": "Söz Anlamı", "s": "“Ay yıldızlara göz kırpar.” dizesinde ne anlatılıyor?", "c": ["Ayın uykusunun geldiği", "Ayın gökyüzünde yıldızlarla birlikte parladığı", "Ayın bulutların arkasına saklandığı", "Yıldızların kaybolduğu"], "d": 1}, {"b": "Ana Fikir", "s": "Bu şiirlerin ortak konusu nedir?", "c": ["Okul ve arkadaşlık", "Gökyüzünde gördüklerimiz", "Hayvanların yaşamı", "Yaz tatili"], "d": 1}], "zen": []}, "ornek-mevsimler": {"sayfalar": [{"b": "İlkbahar", "m": "Karlar erir, dere çağlar,\nDallar tomurcukla dolar.\nKırlangıçlar döner geri,\nYeşerir bahçenin her yeri."}, {"b": "Yaz", "m": "Güneş tepede, günler uzun,\nKarpuz serin, deniz ılık.\nAğustos böceği sazını çalar,\nAkşama dek bitmez şarkısı."}, {"b": "Sonbahar", "m": "Yapraklar sarı, turuncu, kızıl,\nRüzgârla dans eder usul usul.\nHavalar serinler, günler kısalır,\nKuşlar sıcak yerlere yol alır."}, {"b": "Kış", "m": "Kar yağar lapa lapa,\nÖrter dağı, yolu, damı.\nToprağın altında sessizce\nBaharı bekler tohumlar."}], "toplam": 4, "sorular": [{"b": "Olay Sırası", "s": "Kitapta mevsimler hangi sırayla anlatılıyor?", "c": ["Kış, ilkbahar, yaz, sonbahar", "İlkbahar, yaz, sonbahar, kış", "Yaz, sonbahar, kış, ilkbahar", "Sonbahar, kış, ilkbahar, yaz"], "d": 1}, {"b": "Bilgiyi Bulma", "s": "“İlkbahar” şiirinde geri dönen kuşlar hangileridir?", "c": ["Leylekler", "Serçeler", "Kırlangıçlar", "Martılar"], "d": 2}, {"b": "Söz Anlamı", "s": "“Yapraklar rüzgârla dans eder.” dizesinde ne anlatılıyor?", "c": ["Yaprakların rüzgârda savrulması", "Yaprakların yeşermesi", "Çocukların yapraklarla oynaması", "Rüzgârın durması"], "d": 0}, {"b": "Neden-Sonuç", "s": "“Sonbahar” şiirine göre kuşlar neden sıcak yerlere gider?", "c": ["Yuvaları yıkıldığı için", "Havalar serinlediği için", "Ağaçlar çiçek açtığı için", "Okullar açıldığı için"], "d": 1}, {"b": "Çıkarım", "s": "“Kış” şiirinde tohumlar baharı bekliyor. Bahar gelince ne olması beklenir?", "c": ["Tohumlar donar", "Tohumlar kaybolur", "Tohumlar filizlenir", "Tohumlar kara dönüşür"], "d": 2}], "zen": []}, "ornek-arilar": {"sayfalar": [{"b": "Çalışkan arılar", "m": "Arılar, kovan denen yuvalarda birlikte yaşar. Bir kovanda binlerce arı vardır.\n\nHer arının bir görevi bulunur: Kimi yuvayı temizler, kimi yavrulara bakar, kimi de çiçeklere uçar."}, {"b": "Çiçekten kovana", "m": "İşçi arılar çiçeklerdeki tatlı suyu toplar. Bu tatlı suya nektar denir.\n\nArı, nektarı karnındaki küçük bir kesede taşır ve kovana getirir."}, {"b": "Nektar bala dönüşür", "m": "Kovandaki arılar nektarı petek denen altıgen odacıklara koyar.\n\nSonra kanatlarını hızlı hızlı çırparak nektarın suyunu uçurur. Koyulaşan nektar bal olur."}, {"b": "Arılar neden önemli?", "m": "Arılar çiçekten çiçeğe uçarken çiçek tozlarını da taşır. Böylece bitkiler meyve ve tohum verir.\n\nArılar olmasaydı yediğimiz birçok meyve yetişmezdi."}], "toplam": 4, "sorular": [{"b": "Bilgiyi Bulma", "s": "Arıların birlikte yaşadığı yuvaya ne denir?", "c": ["Petek", "Kovan", "Kümes", "Nektar"], "d": 1}, {"b": "Söz Anlamı", "s": "Metne göre “nektar” nedir?", "c": ["Arıların yuvası", "Çiçeklerdeki tatlı su", "Arının kanadı", "Balın konduğu odacık"], "d": 1}, {"b": "Olay Sırası", "s": "Bal yapılırken aşağıdakilerden hangisi en son olur?", "c": ["Arı çiçekten nektar toplar", "Arı nektarı kovana getirir", "Nektar peteğe konur", "Nektar koyulaşıp bal olur"], "d": 3}, {"b": "Neden-Sonuç", "s": "Arılar kanatlarını neden hızlı hızlı çırpar?", "c": ["Nektarın suyunu uçurmak için", "Çiçekleri bulmak için", "Yavruları uyutmak için", "Kovanı temizlemek için"], "d": 0}, {"b": "Ana Fikir", "s": "Metnin ana fikri aşağıdakilerden hangisidir?", "c": ["Arılar tehlikeli hayvanlardır", "Bal çok tatlı bir besindir", "Arılar bal yapar ve bitkilerin meyve vermesine yardım eder", "Çiçekler yalnız ilkbaharda açar"], "d": 2}], "zen": []}, "ornek-su": {"sayfalar": [{"b": "Su hep yolculukta", "m": "Dünyadaki su bitmez; sürekli yer değiştirir. Denizden gökyüzüne, gökyüzünden toprağa, topraktan yeniden denize gider.\n\nBu bitmeyen yolculuğa su döngüsü denir."}, {"b": "Buharlaşma", "m": "Güneş denizleri, gölleri ve ırmakları ısıtır. Isınan suyun bir bölümü, gözle göremediğimiz su buharına dönüşüp havaya yükselir. Buna buharlaşma denir.\n\nIslak çamaşırın kuruması da buharlaşmadır."}, {"b": "Yoğuşma ve bulutlar", "m": "Su buharı yükseldikçe soğur. Soğuyan buhar yeniden minik su damlacıklarına dönüşür. Bu olaya yoğuşma denir.\n\nMilyonlarca damlacık bir araya gelince bulutlar oluşur."}, {"b": "Yağış ve dönüş", "m": "Buluttaki damlacıklar birleşip ağırlaşınca yağmur, kar ya da dolu olarak yere düşer.\n\nYağan su derelere ve ırmaklara karışır, bir bölümü toprağın altına süzülür. Sonunda yeniden denize ulaşır ve yolculuk baştan başlar."}], "toplam": 4, "sorular": [{"b": "Bilgiyi Bulma", "s": "Metne göre “su döngüsü” nedir?", "c": ["Suyun denizde birikmesi", "Suyun sürekli yer değiştirerek yaptığı bitmeyen yolculuk", "Yağmurun toprağa düşmesi", "Suyun kaynayıp bitmesi"], "d": 1}, {"b": "Olay Sırası", "s": "Su döngüsündeki olayların doğru sırası hangisidir?", "c": ["Yağış, yoğuşma, buharlaşma", "Yoğuşma, buharlaşma, yağış", "Buharlaşma, yoğuşma, yağış", "Buharlaşma, yağış, yoğuşma"], "d": 2}, {"b": "Neden-Sonuç", "s": "Su buharı neden yeniden su damlacıklarına dönüşür?", "c": ["Yükseldikçe soğuduğu için", "Güneş onu ısıttığı için", "Rüzgâr estiği için", "Denize düştüğü için"], "d": 0}, {"b": "Söz Anlamı", "s": "Metinde geçen “yoğuşma” ne demektir?", "c": ["Suyun buhar olup yükselmesi", "Soğuyan su buharının su damlacıklarına dönüşmesi", "Karın erimesi", "Suyun toprağa süzülmesi"], "d": 1}, {"b": "Çıkarım", "s": "Sıcak ve güneşli bir günde yerdeki su birikintisi birkaç saatte kayboluyor. Metne göre bunun nedeni nedir?", "c": ["Su toprağın üstünde donmuştur", "Su yoğuşmuştur", "Su buharlaşmıştır", "Su bulut olup yere inmiştir"], "d": 2}], "zen": []}});
 window.ZO_KELIME = {"sayfa": {}, "sozluk": {"meşe": ["meşe", "Palamut veren, gövdesi kalın ve uzun ömürlü bir ağaç."], "utanç": ["utanç", "Yanlış bir davranıştan sonra duyulan üzüntü ve sıkılma."], "kıpkırmızı": ["kıpkırmızı", "Her yanı çok kırmızı."]}};
@@ -4078,7 +4105,7 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
 
   /* ---------- 1. liste ---------- */
   function kart(k) {
-    var e = durumEtiket(k), odev = ODEV[k.id] && kd(k.id).durum !== "okundu";
+    var e = durumEtiket(k), odev = ODEV[k.id] && gorevAcik(k.id);
     return '<button type="button" class="kp-kitap" data-kitap="' + k.id + '">' +
       '<span class="kp-kapak-kutu"><img src="' + kapak(k.id) + '" alt=""><span class="kp-tip-serit kp-t-' + TIP[k.tip].renk + '">' + TIP[k.tip].ad + "</span></span>" +
       '<span class="kp-k-ad">' + esc(k.ad) + "</span>" +
@@ -4148,13 +4175,13 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
     return [0, "Başlamadın"];
   }
   function gorevKart(g) {
-      var k = byId[g.kitap], il = gorevIlerleme(k), kalan = g.son - BUGUN, bitti = il[0] === 100;
+      var k = byId[g.kitap], il = gorevIl(g), kalan = g.son - BUGUN, bitti = il[0] === 100;
       var sag = bitti ? '<em class="kp-gun tamam">✓</em>' : '<em class="kp-gun' + (kalan <= 3 ? " acil" : "") + '">' + kalan + "<small>gün</small></em>";
       return '<button type="button" class="kp-gorev" data-kitap="' + k.id + '"><img src="' + kapak(k.id) + '" alt=""><span class="kp-gorev-orta"><b>' + esc(k.ad) + "</b><small>" + esc(g.is) + " · " + esc(g.veren) + '</small><span class="kp-ilerleme"><i style="width:' + il[0] + '%"></i></span><small>' + il[1] + " · son gün " + g.son + " " + (g.sonAy || "Aralık") + "</small></span>" + sag + "</button>";
   }
   function cizGorevler() {
-    var aktif = GOREV.filter(function (g) { return kd(g.kitap).durum !== "okundu"; });
-    var tamam = GOREV.filter(function (g) { return kd(g.kitap).durum === "okundu"; });
+    var aktif = GOREV.filter(function (g) { return !gorevBitti(g); });
+    var tamam = GOREV.filter(function (g) { return gorevBitti(g); });
     $("kp-g-aktif-n").textContent = aktif.length; $("kp-g-tamam-n").textContent = tamam.length;
     $("kp-nav-gorev").textContent = aktif.length || "";
     var sek = document.querySelectorAll("[data-gorev-sekme]");
@@ -4189,7 +4216,7 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
       $("kp-ada-bar-" + t).style.width = Math.round(n[0] / n[1] * 100) + "%";
       $("kp-ada-say-" + t).textContent = n[0] + "/" + n[1] + (t === "sesli" ? " dinlendi" : " okundu");
     });
-    var aktif = GOREV.filter(function (g) { return kd(g.kitap).durum !== "okundu"; }).sort(function (a, b) { return a.son - b.son; });
+    var aktif = GOREV.filter(function (g) { return !gorevBitti(g); }).sort(function (a, b) { return a.son - b.son; });
     $("kp-liman-alt").textContent = aktif.length ? aktif.length + " aktif görev · en yakını " + (aktif[0].son - BUGUN) + " gün" : "Aktif görev yok";
     $("kp-ada-gorevler").innerHTML = aktif.length ? aktif.map(gorevKart).join("") : '<p class="kp-gorev-bos">Aktif okuma görevin yok. 🎉</p>';
     var ben = ligPuani(), tablo = LIG.concat([["Sen (Deniz Y.)", ben, true]]).sort(function (a, b) { return b[1] - a[1]; });
@@ -4248,7 +4275,7 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
     $("kp-d-ozet").textContent = k.ozet;
     $("kp-d-aciklama").innerHTML = "<strong>" + TIP[k.tip].ad + " kitap.</strong> " + esc(TIP[k.tip].aciklama);
     var od = $("kp-d-odev");
-    od.hidden = !(ODEV[k.id] && d.durum !== "okundu");
+    od.hidden = !(ODEV[k.id] && gorevAcik(k.id));
     od.textContent = "Bu kitap okuma görevlerinde. Son gün: " + ODEV[k.id] + ".";
     var cta = "";
     if (d.durum === "okundu") {
@@ -5186,8 +5213,8 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
       gunler: GUNLER, bugun: BUGUN_I, hafta: haftaSn(), hedef: S.hedef, gecHafta: S.gecHafta,
       kitap: okunanlar().length, dinlenen: Object.keys(S.ses).length,
       buHafta: buHafta().map(function (x) { var o = oz(x.k); o.not = x.tur === "bitti" ? "Bitirdi" : x.tur === "dinlenen" ? "Dinledi" : "Okuyor · " + x.sag; return o; }),
-      gorev: GOREV.filter(function (g) { return kd(g.kitap).durum !== "okundu"; }).sort(function (a, b) { return a.son - b.son; })
-        .map(function (g) { var o = oz(byId[g.kitap]); o.not = "Son gün " + g.son + " " + (g.sonAy || "Aralık") + " · " + gorevIlerleme(byId[g.kitap])[1]; return o; }),
+      gorev: GOREV.filter(function (g) { return !gorevBitti(g); }).sort(function (a, b) { return a.son - b.son; })
+        .map(function (g) { var o = oz(byId[g.kitap]); o.not = "Son gün " + g.son + " " + (g.sonAy || "Aralık") + " · " + gorevIl(g)[1]; return o; }),
       beceri: BECERI.filter(function (b) { return top[b]; }).map(function (b) { return [b, top[b][0] / top[b][1]]; }),
       oneri: onr ? oz(onr) : null
     };
@@ -5229,7 +5256,7 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
   window.KP_BILDIRIM = function () {
     var r = {gorev: [], biten: [], rozet: [], yeni: []};
     if (!S.bilRozet) S.bilRozet = rozetIdleri();
-    GOREV.forEach(function (g) { var k = byId[g.kitap]; if (k && kd(k.id).durum !== "okundu") r.gorev.push({id: g.id, kitap: k.id, ad: k.ad, veren: g.veren, son: g.son, ay: g.sonAy || "Aralık", kalan: g.son - BUGUN, yeni: String(g.id).indexOf("og") === 0}); });
+    GOREV.forEach(function (g) { var k = byId[g.kitap]; if (k && !gorevBitti(g)) r.gorev.push({id: g.id, kitap: k.id, ad: k.ad, veren: g.veren, son: g.son, ay: g.sonAy || "Aralık", kalan: g.son - BUGUN, yeni: String(g.id).indexOf("og") === 0}); });
     okunanlar().forEach(function (k) { if (S.bilBiten.indexOf(k.id) < 0) r.biten.push({kitap: k.id, ad: k.ad, puan: kd(k.id).puan}); });
     rozetDurum().forEach(function (x) { if (x.var && S.bilRozet.indexOf(x.id) < 0) r.rozet.push(x); });
     KITAPLAR.forEach(function (k) { if (k.id.indexOf("ic-") === 0 && !k.arsiv && !(window.KP_TIP || {})[k.tip] && kd(k.id).durum === "yeni") r.yeni.push({kitap: k.id, ad: k.ad, kat: k.kat}); });
@@ -5587,13 +5614,58 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
     $("kp-kar-bas").textContent = im ? "Merhaba Deniz! Kitabın seni bekliyor" : "Merhaba! Yeni bir kitap seçelim mi?";
   };
 
-  S = ilkDurum();
-  git("liste");
+  /* ===== 27) Öğretmen ↔ öğrenci ödev bağı (01.01.2027, Sezgin). Öğretmenin verdiği ödev öğrenci ekranına düşer, öğrenci bitirince
+     öğretmen ekranındaki durum, kitap ve beceriler gerçek sonuçla değişir. Öğrenci modülünün (IIFE) içine eklenir.
+     g.tekrar: ödev verildiğinde kitap zaten okunmuştu; öğrencinin yeniden bitirmesi beklenir (g.bitti). ===== */
+  function gorevBitti(g) { return g.tekrar ? !!g.bitti : kd(g.kitap).durum === "okundu"; }
+  function gorevAcik(id) { return GOREV.some(function (g) { return g.kitap === id && !gorevBitti(g); }); }
+  function gorevIl(g) {
+    if (!g.tekrar) return gorevIlerleme(byId[g.kitap]);
+    return g.bitti ? [100, "Tamamlandı · %" + kd(g.kitap).puan] : g.denendi ? [50, "Değerlendirmeyi tekrar dene"] : [0, "Bu kitabı bir kez daha oku"];
+  }
+  function odevYaz() {
+    Object.keys(ODEV).forEach(function (id) { delete ODEV[id]; });
+    GOREV.slice().sort(function (a, b) { return gorevBitti(b) - gorevBitti(a); }).forEach(function (g) { ODEV[g.kitap] = g.son + " " + (g.sonAy || "Aralık"); });
+  }
+  var _cizDetay27 = cizDetay;
+  cizDetay = function () {
+    _cizDetay27();
+    var k = byId[S.kitap]; if (!k || S.ekran !== "detay" || kd(k.id).durum !== "okundu" || !gorevAcik(k.id)) return;
+    $("kp-d-cta").insertAdjacentHTML("afterbegin", k.tip === "zengin" ? '<button type="button" class="btn" data-etk="sorular">Ödev: kitap sonu sorularını yeniden çöz</button>'
+      : k.tip === "dijital" ? '<button type="button" class="btn" data-git="okuyucu">Ödev: kitabı yeniden oku</button>'
+      : '<button type="button" class="btn" data-git="onay">Ödev: okudum, değerlendirmeye geç</button>');
+  };
+  var _bitir27 = bitir;
+  bitir = function () {
+    var id = S.test.kitap, d = kd(id), eski = d.beceri, l = GOREV.filter(function (g) { return g.kitap === id && !gorevBitti(g); });
+    _bitir27();
+    var gecti = d.durum === "okundu" && d.beceri !== eski, e = $("kp-c-odev");
+    l.forEach(function (g) { if (gecti) g.bitti = true; else g.denendi = true; });
+    e.hidden = !(l.length && gecti); e.textContent = e.hidden ? "" : "📝 Ödevini tamamladın! Sonucun " + l[0].veren + "’e gitti.";
+    odevYaz();
+  };
   window.KP_OGRETMEN = {
-    gorevEkle: function (g) { GOREV.push(g); ODEV[g.kitap] = g.son + " Aralık"; },
-    gorevSil: function (id) { for (var i = GOREV.length - 1; i >= 0; i--) if (GOREV[i].id === id) { delete ODEV[GOREV[i].kitap]; GOREV.splice(i, 1); } },
+    gorevEkle: function (g) { g.tekrar = kd(g.kitap).durum === "okundu"; GOREV.push(g); odevYaz(); if (g.tekrar) { S.okK = S.okK || {}; S.okK[g.kitap] = 0; } S.gorevSekme = "aktif"; },
+    gorevSil: function (id) { for (var i = GOREV.length - 1; i >= 0; i--) if (GOREV[i].id === id) GOREV.splice(i, 1); odevYaz(); },
+    gorevler: function () { return GOREV.map(function (g) { return {id: g.id, kitap: g.kitap, son: g.son, ay: g.sonAy || "Aralık"}; }); },
+    durum: function (id) {
+      var g = GOREV.filter(function (x) { return x.id === id; })[0]; if (!g) return null;
+      return gorevBitti(g) ? "tamam" : g.tekrar ? (g.denendi ? "devam" : "baslamadi") : kd(g.kitap).durum === "yeni" ? "baslamadi" : "devam";
+    },
+    ozet: function () {
+      var h = haftaSn(), bugun = okunanlar().some(function (k) { return kd(k.id).tarih === "9 Aralık"; }), son = null;
+      if (bugun && !h[BUGUN_I]) h[BUGUN_I] = 1;
+      for (var i = BUGUN_I; i >= 0 && son === null; i--) if (h[i] > 0) son = BUGUN_I - i;
+      return {gun: h.filter(function (x) { return x > 0; }).length, son: son,
+        okunan: okunanlar().map(function (k) { var d = kd(k.id), b = {}; Object.keys(d.beceri || {}).forEach(function (x) { b[x] = d.beceri[x].slice(); }); return {kitap: k.id, puan: d.puan, gun: d.tarih, beceri: b}; })};
+    },
     yenile: function () { git("liste"); }
   };
+
+  S = ilkDurum();
+  if (window.PROTO_BOS) { GOREV.length = 0; yeniOgrenci(); odevYaz(); S.bilBiten = []; S.bilRozet = null; }
+  git("liste");
+
 })();
 
 (function () {
@@ -5631,6 +5703,9 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
   function kapak(id) { return (window.KAPAKLAR || {})[id] || ""; }
   function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function yuzde(a) { return a[1] ? Math.round(a[0] / a[1] * 100) : null; }
+  function yy(v) { return v === null ? "–" : "%" + v; }                /* veri yoksa çizgi */
+  function yz0(a) { var v = yuzde(a); return v === null ? 101 : v; }    /* en düşük beceri aranırken verisi olmayan sona kalır */
+  var BOS = !!window.PROTO_BOS, DENIZ = "3-A-0";                        /* BOS: "Sıfırla" ile açılan boş prototip (?bos). DENIZ: öğrenci ekranındaki öğrenci */
 
   var AYNO = {Eylül: 9, Ekim: 10, Kasım: 11, Aralık: 12};
   function gunOnce(n) { return new Date(Date.UTC(2026, 11, BUGUN - n)).toISOString().slice(0, 10); }
@@ -5652,22 +5727,22 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
       var zayif = Math.floor(r() * BECERI.length), beceri = {};
       BECERI.forEach(function (b, bi) {
         var t = 4 + Math.floor(r() * 9), oran = Math.max(0.15, Math.min(1, p[0] + (r() - 0.5) * 0.25 - (bi === zayif ? 0.3 : 0)));
-        beceri[b] = [Math.round(t * oran), t];
+        beceri[b] = BOS ? [0, 0] : [Math.round(t * oran), t];
       });
       var okunan = [], bas = Math.floor(r() * okunabilir.length);
-      for (var j = 0; j < p[3] && j < okunabilir.length; j++) okunan.push({kitap: okunabilir[(bas + j * 3) % okunabilir.length].id, puan: Math.round(Math.max(40, Math.min(100, (p[0] + (r() - 0.5) * 0.3) * 100)) / 5) * 5});
+      for (var j = 0; !BOS && j < p[3] && j < okunabilir.length; j++) okunan.push({kitap: okunabilir[(bas + j * 3) % okunabilir.length].id, puan: Math.round(Math.max(40, Math.min(100, (p[0] + (r() - 0.5) * 0.3) * 100)) / 5) * 5});
       /* rapor süzgeci: her kitaba bitirme tarihi ve beceri sorularının payı (toplamlar değişmez) */
       okunan.forEach(function (x, j) {
         x.tarih = gunOnce(p[2] + (okunan.length - 1 - j) * (9 + (i * 5 + j * 3) % 6)); x.beceri = {};
         BECERI.forEach(function (b) { var d = beceri[b][0], t = beceri[b][1], a = [0, 0]; for (var q = j; q < t; q += okunan.length) { a[1]++; a[0] += Math.floor((q + 1) * d / t) - Math.floor(q * d / t); } x.beceri[b] = a; });
       });
-      return {id: sinif + "-" + i, ad: ad, sinif: sinif, gun: p[1], son: p[2], beceri: beceri, okunan: okunan,
+      return {id: sinif + "-" + i, ad: ad, sinif: sinif, gun: BOS ? 0 : p[1], son: BOS ? null : p[2], beceri: beceri, okunan: okunan,
         sayfa: okunan.reduce(function (t, o) { return t + (parseInt(byId[o.kitap].sayfa, 10) || 30); }, 0), not: ""};
     });
   });
   function ogrenci(id) { var s = id.split("-").slice(0, 2).join("-"); return SINIF[s].filter(function (o) { return o.id === id; })[0]; }
   function anlama(o) { var d = 0, t = 0; BECERI.forEach(function (b) { d += o.beceri[b][0]; t += o.beceri[b][1]; }); return t ? Math.round(d / t * 100) : null; }
-  function zayifBeceri(o) { return BECERI.slice().sort(function (a, b) { return yuzde(o.beceri[a]) - yuzde(o.beceri[b]); })[0]; }
+  function zayifBeceri(o) { return BECERI.slice().sort(function (a, b) { return yz0(o.beceri[a]) - yz0(o.beceri[b]); })[0]; }
   function okudu(o, kitapId) { return o.okunan.some(function (x) { return x.kitap === kitapId; }); }
   function oneri(o, beceri) {       /* öğrencinin okumadığı, o beceriden en çok sorusu olan kitap */
     var aday = okunabilir.filter(function (k) { return !(window.KP_TIP || {})[k.tip] && !okudu(o, k.id); }), bi = BECERI.indexOf(beceri);
@@ -5690,14 +5765,32 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
   }
   function gecmis(o, i, zor) { var a = anlama(o) / 100 - zor; return o.son > 10 ? "baslamadi" : a > 0.55 ? "tamam" : a > 0.4 ? "devam" : "baslamadi"; }
   function ilkGorevler() {
-    GOREV = []; gorevNo = 0;
+    GOREV = []; gorevNo = 0; if (BOS) return;
     var ornek = okunabilir.filter(function (k) { return k.tip === "standart"; }).slice(0, 2).concat(okunabilir.filter(function (k) { return k.tip !== "standart"; }).slice(0, 2));
+    /* 3-A: öğrenci ekranındaki görevlerin aynısı; Deniz'in durumu öğrenci ekranından gelir */
+    var ogrG = window.KP_OGRETMEN ? window.KP_OGRETMEN.gorevler().sort(function (a, b) { return (a.ay === AY) - (b.ay === AY) || a.son - b.son; }) : [];
+    ogrG.forEach(function (x, j) {
+      var gun = x.son - 10, bas = gun > 0 ? gun + " " + x.ay : 30 + gun + " " + (x.ay === "Aralık" ? "Kasım" : "Ekim");
+      gorevEkle(x.kitap, "3-A", "hepsi", bas, x.son, x.ay, function (o, i) { return gecmis(o, i, x.ay !== AY ? 0 : 0.15 + j * 0.05); }).id = x.id;
+    });
     Object.keys(SINIF).forEach(function (sinif) {
+      if (sinif === "3-A" && ogrG.length) return;
       if (ornek[0]) gorevEkle(ornek[0].id, sinif, "hepsi", "14 Kasım", 28, "Kasım", function (o, i) { return gecmis(o, i, 0); });
       if (ornek[2]) gorevEkle(ornek[2].id, sinif, "hepsi", "25 Kasım", 5, AY, function (o, i) { return gecmis(o, i, 0.1); });
       if (ornek[1]) gorevEkle(ornek[1].id, sinif, "hepsi", "2 Aralık", 12, AY, function (o, i) { return gecmis(o, i, 0.25); });
       if (ornek[3]) gorevEkle(ornek[3].id, sinif, "hepsi", "5 Aralık", 16, AY, function (o, i) { return gecmis(o, i, 0.35); });
     });
+  }
+  /* Deniz'in satırı öğrenci ekranındaki gerçek durumdur: ödev durumu, biten kitaplar, beceriler, okuma günü */
+  function canla() {
+    if (!window.KP_OGRETMEN) return;
+    var o = ogrenci(DENIZ), c = window.KP_OGRETMEN.ozet();
+    o.okunan = c.okunan.filter(function (x) { return byId[x.kitap]; }); o.gun = c.gun; o.son = c.son; o.beceri = {};
+    BECERI.forEach(function (b) { o.beceri[b] = [0, 0]; o.okunan.forEach(function (x) { x.beceri[b] = x.beceri[b] || [0, 0]; o.beceri[b][0] += x.beceri[b][0]; o.beceri[b][1] += x.beceri[b][1]; }); });
+    o.okunan.forEach(function (x) { var p = x.gun.split(" "); x.tarih = "2026-" + ("0" + AYNO[p[1]]).slice(-2) + "-" + ("0" + p[0]).slice(-2); });
+    o.okunan.sort(function (a, b) { return a.tarih < b.tarih ? -1 : a.tarih > b.tarih ? 1 : 0; });
+    o.sayfa = o.okunan.reduce(function (t, x) { return t + (parseInt(byId[x.kitap].sayfa, 10) || 30); }, 0);
+    GOREV.forEach(function (g) { if (g.durum[DENIZ]) g.durum[DENIZ] = window.KP_OGRETMEN.durum(g.id) || g.durum[DENIZ]; });
   }
   function gecikti(g) { return g.ay !== AY || g.son < BUGUN; }
   function gorevSay(g) { var t = 0, n = 0; for (var id in g.durum) { n++; if (g.durum[id] === "tamam") t++; } return [t, n]; }
@@ -5705,7 +5798,7 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
 
   /* ---------- dikkat gerektirenler + müdahale önerisi (belge Modül 6, madde 12.3) ---------- */
   function uyarilar(o) {
-    var u = [], z = zayifBeceri(o), zy = yuzde(o.beceri[z]), gk = gecikenSayisi(o);
+    var u = [], z = zayifBeceri(o), zy = yz0(o.beceri[z]), gk = gecikenSayisi(o);
     if (o.son >= 14) u.push({tur: "okuma", metin: o.son + " gündür okuma yok", oneri: "Kısa bir kitapla 7 günlük görev verin.", beceri: z});
     if (zy < 50) u.push({tur: "beceri", metin: z + " %" + zy, oneri: "“" + z + "” sorusu çok olan bir kitap atayın.", beceri: z});
     if (gk >= 2) u.push({tur: "gorev", metin: gk + " görev gecikti", oneri: "Öğrenciyle teslim tarihini konuşun; gerekirse görevi yenileyin.", beceri: z});
@@ -5719,10 +5812,10 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
   function sinif() { return SINIF[S.sinif]; }
 
   /* ---------- çizim yardımcıları ---------- */
-  function seviye(y) { return y >= 75 ? ["guclu", "Güçlü"] : y >= 50 ? ["orta", "Gelişiyor"] : ["zayif", "Destek gerekli"]; }
+  function seviye(y) { return y === null ? ["yok", "Veri yok"] : y >= 75 ? ["guclu", "Güçlü"] : y >= 50 ? ["orta", "Gelişiyor"] : ["zayif", "Destek gerekli"]; }
   function cubuk(ad, a) {
     var y = yuzde(a), s = seviye(y);
-    return '<div class="ko-beceri"><span>' + esc(ad) + '</span><span class="ko-cubuk"><i class="ko-' + s[0] + '" style="width:' + y + '%"></i></span><b>%' + y + "</b><small>" + s[1] + "</small></div>";
+    return '<div class="ko-beceri"><span>' + esc(ad) + '</span><span class="ko-cubuk"><i class="ko-' + s[0] + '" style="width:' + (y || 0) + '%"></i></span><b>' + yy(y) + "</b><small>" + s[1] + "</small></div>";
   }
   function kitapSatir(id, ek) {
     var k = byId[id];
@@ -5738,13 +5831,13 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
 
   /* ---------- 1. özet ---------- */
   function cizOzet() {
-    var liste = sinif(), okuyan = liste.filter(function (o) { return o.gun > 0; }).length, ort = Math.round(liste.reduce(function (t, o) { return t + anlama(o); }, 0) / liste.length);
+    var liste = sinif(), okuyan = liste.filter(function (o) { return o.gun > 0; }).length, sOrt = ort(liste.map(anlama));
     var gs = GOREV.filter(function (g) { return g.sinif === S.sinif; }), tamam = 0, toplam = 0;
     gs.forEach(function (g) { var s = gorevSay(g); tamam += s[0]; toplam += s[1]; });
     var dikkat = liste.map(function (o) { return [o, uyarilar(o)]; }).filter(function (x) { return x[1].length; }).sort(function (a, b) { return b[1].length - a[1].length; });
-    var top = sinifOrt(), zayif = BECERI.slice().sort(function (a, b) { return yuzde(top[a]) - yuzde(top[b]); })[0];
+    var top = sinifOrt(), zayif = BECERI.slice().sort(function (a, b) { return yz0(top[a]) - yz0(top[b]); })[0];
     var h = '<div class="ko-sayaclar">' + sayac(liste.length, "Öğrenci", S.sinif + " sınıfı") + sayac(okuyan + " / " + liste.length, "Bu hafta okuyan", "en az 1 gün") +
-      sayac("%" + (toplam ? Math.round(tamam / toplam * 100) : 0), "Görev tamamlama", tamam + " / " + toplam + " teslim") + sayac("%" + ort, "Okuduğunu anlama", "sınıf ortalaması") + "</div>";
+      sayac("%" + (toplam ? Math.round(tamam / toplam * 100) : 0), "Görev tamamlama", tamam + " / " + toplam + " teslim") + sayac(yy(sOrt), "Okuduğunu anlama", "sınıf ortalaması") + "</div>";
     h += '<div class="ko-iki"><section class="ko-kart"><h2>Dikkat gerektiren öğrenciler <span class="ko-say">' + dikkat.length + "</span></h2>" +
       '<p class="ko-aciklama">Sistem, okuma düzeni, beceri sonuçları ve geciken görevlere göre öne çıkarır.</p>';
     h += dikkat.length ? '<ul class="ko-dikkat">' + dikkat.slice(0, 6).map(function (x) {
@@ -5753,7 +5846,7 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
         '<p class="ko-oneri">Öneri: ' + esc(u.oneri) + '</p></div><button type="button" class="ko-btn ko-btn-ince" data-oner="' + o.id + '" data-beceri="' + esc(u.beceri) + '">Önerilen kitabı ata</button></li>';
     }).join("") + "</ul>" : '<p class="ko-bos">Bu sınıfta dikkat gerektiren öğrenci yok.</p>';
     h += '</section><section class="ko-kart"><h2>Sınıfın beceri ortalaması</h2>' + BECERI.map(function (b) { return cubuk(b, top[b]); }).join("") +
-      '<p class="ko-oneri">En düşük beceri: <b>' + zayif + "</b>. Beceri haritasında öğrenci bazında görebilirsiniz.</p>" +
+      '<p class="ko-oneri">' + (sOrt === null ? "Öğrenciler kitap bitirdikçe beceri sonuçları burada oluşur." : "En düşük beceri: <b>" + zayif + "</b>. Beceri haritasında öğrenci bazında görebilirsiniz.") + "</p>" +
       '<button type="button" class="ko-btn ko-btn-ikincil" data-sekme="harita">Beceri haritasını aç</button></section></div>';
     h += '<section class="ko-kart"><h2>Görevler</h2>' + gorevTablo(gs.slice(0, 4)) +
       '<div class="ko-satir"><button type="button" class="ko-btn" data-sekme="ata">Yeni görev ata</button><button type="button" class="ko-btn ko-btn-ikincil" data-sekme="gorev">Tüm görevler</button>' +
@@ -5770,14 +5863,14 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
     h += liste.map(function (o) {
       return '<tr><th scope="row">' + ogrLink(o) + "</th>" + BECERI.map(function (b) {
         var y = yuzde(o.beceri[b]), s = seviye(y), sec = S.hucre && S.hucre.ogr === o.id && S.hucre.beceri === b;
-        return '<td><button type="button" class="ko-h ko-' + s[0] + (sec ? " ko-secili" : "") + '" data-hucre="' + o.id + '" data-beceri="' + esc(b) + '" aria-label="' + esc(o.ad + ", " + b + ", yüzde " + y + ", " + s[1]) + '">%' + y + (y < 50 ? " ▼" : "") + "</button></td>";
-      }).join("") + "<td><b>%" + anlama(o) + "</b></td></tr>";
+        return '<td><button type="button" class="ko-h ko-' + s[0] + (sec ? " ko-secili" : "") + '" data-hucre="' + o.id + '" data-beceri="' + esc(b) + '" aria-label="' + esc(o.ad + ", " + b + ", " + (y === null ? "" : "yüzde " + y + ", ") + s[1]) + '">' + yy(y) + (y !== null && y < 50 ? " ▼" : "") + "</button></td>";
+      }).join("") + "<td><b>" + yy(anlama(o)) + "</b></td></tr>";
     }).join("");
-    h += '</tbody><tfoot><tr><th scope="row">Sınıf ortalaması</th>' + BECERI.map(function (b) { return "<td><b>%" + yuzde(top[b]) + "</b></td>"; }).join("") +
-      "<td><b>%" + Math.round(liste.reduce(function (t, o) { return t + anlama(o); }, 0) / liste.length) + "</b></td></tr></tfoot></table></div>";
+    h += '</tbody><tfoot><tr><th scope="row">Sınıf ortalaması</th>' + BECERI.map(function (b) { return "<td><b>" + yy(yuzde(top[b])) + "</b></td>"; }).join("") +
+      "<td><b>" + yy(ort(liste.map(anlama))) + "</b></td></tr></tfoot></table></div>";
     if (S.hucre) {
       var o = ogrenci(S.hucre.ogr), b = S.hucre.beceri, a = o.beceri[b], k = oneri(o, b);
-      h += '<div class="ko-oneri-kutu" id="ko-oneri-kutu"><div><b>' + esc(o.ad) + " · " + b + " %" + yuzde(a) + "</b><small>" + a[0] + " / " + a[1] + " soru doğru</small></div>" +
+      h += '<div class="ko-oneri-kutu" id="ko-oneri-kutu"><div><b>' + esc(o.ad) + " · " + b + " " + yy(yuzde(a)) + "</b><small>" + a[0] + " / " + a[1] + " soru doğru</small></div>" +
         '<div class="ko-oneri-kitap"><span>Önerilen kitap</span>' + kitapSatir(k.id, sorular(k).filter(function (q) { return q.b === b; }).length + " “" + b + "” sorusu") + "</div>" +
         '<button type="button" class="ko-btn" data-oner="' + o.id + '" data-beceri="' + esc(b) + '">Bu kitabı ata</button></div>';
     }
@@ -5795,7 +5888,7 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
       '<button type="button" role="radio" aria-checked="' + (a.kime === "hepsi") + '" data-kime="hepsi">Bütün sınıf (' + sinif().length + ")</button>" +
       '<button type="button" role="radio" aria-checked="' + (a.kime === "secili") + '" data-kime="secili">Öğrenci seç</button></div>';
     if (a.kime === "secili") h += '<div class="ko-ogr-sec">' + sinif().map(function (o) {
-      return '<label><input type="checkbox" data-sec="' + o.id + '"' + (a.secili[o.id] ? " checked" : "") + "> " + esc(o.ad) + "</label>";
+      return '<label><input type="checkbox" data-sec="' + o.id + '"' + (a.secili[o.id] ? " checked" : "") + "> " + esc(o.ad) + (o.id === DENIZ ? " <em>öğrenci ekranı</em>" : "") + "</label>";
     }).join("") + "</div>";
     h += "</section>";
     var liste = KITAP.filter(function (x) { return !(window.KP_TIP || {})[x.tip] && (a.tur === "tumu" || x.tip === a.tur) && (!a.ara || (x.ad + " " + x.yazar).toLocaleLowerCase("tr").indexOf(a.ara.toLocaleLowerCase("tr")) >= 0); });
@@ -5839,7 +5932,7 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
     var g = S.gorev && gs.filter(function (x) { return x.id === S.gorev; })[0];
     if (g) {
       h += '<section class="ko-kart" id="ko-gorev-detay"><h2>' + esc(byId[g.kitap].ad) + " · öğrenci durumu</h2><p class=\"ko-aciklama\">Verildi: " + g.bas + " · Teslim: " + g.son + " " + g.ay + " · " + IS[byId[g.kitap].tip] + '</p><ul class="ko-durumlar">' +
-        Object.keys(g.durum).map(function (id) { var d = g.durum[id]; return "<li>" + ogrLink(ogrenci(id)) + '<span class="ko-h ko-' + (d === "tamam" ? "guclu" : d === "devam" ? "orta" : "zayif") + '">' + DURUM[d] + "</span></li>"; }).join("") + "</ul></section>";
+        Object.keys(g.durum).map(function (id) { var d = g.durum[id]; return "<li>" + ogrLink(ogrenci(id)) + '<span class="ko-h ko-' + (d === "tamam" ? "guclu" : d === "devam" ? "orta" : "zayif") + '">' + DURUM[d] + "</span>" + (id === DENIZ ? '<button type="button" class="ko-link" data-ogr-ac="' + g.kitap + '">Öğrenci ekranında aç</button>' : "") + "</li>"; }).join("") + "</ul></section>";
     }
     return h;
   }
@@ -5850,7 +5943,7 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
     return '<section class="ko-kart"><h2>Öğrenciler</h2><div class="ko-kaydir"><table class="ko-tablo"><thead><tr><th scope="col">Öğrenci</th><th scope="col">Okuduğu kitap</th><th scope="col">Bu hafta</th><th scope="col">Anlama</th><th scope="col">Son okuma</th><th scope="col">Durum</th></tr></thead><tbody>' +
       sinif().map(function (o) {
         var u = uyarilar(o), y = anlama(o);
-        return '<tr><th scope="row">' + ogrLink(o) + "</th><td>" + o.okunan.length + " kitap · " + o.sayfa + " sayfa</td><td>" + o.gun + " / 7 gün</td><td><b>%" + y + "</b></td><td>" + (o.son === 0 ? "Bugün" : o.son + " gün önce") + "</td><td>" +
+        return '<tr><th scope="row">' + ogrLink(o) + "</th><td>" + o.okunan.length + " kitap · " + o.sayfa + " sayfa</td><td>" + o.gun + " / 7 gün</td><td><b>" + yy(y) + "</b></td><td>" + sonOkuma(o) + "</td><td>" +
           (u.length ? u.map(function (v) { return '<span class="ko-etiket ko-e-' + v.tur + '">' + esc(v.metin) + "</span>"; }).join("") : '<span class="ko-h ko-guclu">Uyarı yok</span>') + "</td></tr>";
       }).join("") + "</tbody></table></div></section>";
   }
@@ -5860,10 +5953,10 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
     var h = '<button type="button" class="ko-link" data-geri>‹ Öğrenciler</button><div class="ko-ogr-bas"><span class="ko-avatar" aria-hidden="true">' + esc(o.ad.charAt(0)) + "</span><div><h2>" + esc(o.ad) + "</h2><p>" + o.sinif + " sınıfı</p></div>" +
       '<span class="ko-bosluk"></span><button type="button" class="ko-btn ko-btn-ince" data-ogr-indir="PDF">Öğrenci raporu (PDF)</button><button type="button" class="ko-btn ko-btn-ince" data-ogr-indir="Excel">Excel</button>' +
       (u.length ? '<div class="ko-ogr-uyari">' + u.map(function (v) { return '<span class="ko-etiket ko-e-' + v.tur + '">' + esc(v.metin) + "</span>"; }).join("") + "</div>" : "") + "</div>";
-    h += '<div class="ko-sayaclar">' + sayac(o.okunan.length, "Okuduğu kitap", o.sayfa + " sayfa") + sayac(o.gun + " / 7", "Bu hafta okuma günü") + sayac("%" + anlama(o), "Okuduğunu anlama") +
-      sayac(o.son === 0 ? "Bugün" : o.son + " gün", "Son okuma", o.son === 0 ? "" : "önce") + "</div>";
+    h += '<div class="ko-sayaclar">' + sayac(o.okunan.length, "Okuduğu kitap", o.sayfa + " sayfa") + sayac(o.gun + " / 7", "Bu hafta okuma günü") + sayac(yy(anlama(o)), "Okuduğunu anlama") +
+      sayac(o.son === null ? "–" : o.son === 0 ? "Bugün" : o.son + " gün", "Son okuma", o.son ? "önce" : "") + "</div>";
     h += '<div class="ko-iki"><section class="ko-kart"><h2>Beceri karnesi</h2>' + BECERI.map(function (b) { return cubuk(b, o.beceri[b]); }).join("") + "</section>" +
-      '<section class="ko-kart"><h2>Sistem önerisi</h2><p class="ko-aciklama">En düşük beceri: <b>' + z + " %" + yuzde(o.beceri[z]) + "</b></p>" +
+      '<section class="ko-kart"><h2>Sistem önerisi</h2><p class="ko-aciklama">' + (yuzde(o.beceri[z]) === null ? "Henüz beceri sonucu yok; sınıf düzeyine uygun kitap önerilir." : "En düşük beceri: <b>" + z + " %" + yuzde(o.beceri[z]) + "</b>") + "</p>" +
       '<div class="ko-oneri-kitap">' + kitapSatir(k.id, sorular(k).filter(function (q) { return q.b === z; }).length + " “" + z + "” sorusu") + "</div>" +
       '<button type="button" class="ko-btn" data-oner="' + o.id + '" data-beceri="' + esc(z) + '">Bu kitabı ata</button>' +
       '<h2 class="ko-ara-baslik">Öğretmen notu</h2><textarea class="ko-girdi ko-not" data-not="' + o.id + '" rows="3" placeholder="Yalnız siz görürsünüz." aria-label="Öğretmen notu">' + esc(o.not) + "</textarea>" +
@@ -5901,7 +5994,7 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
 
   /* ---------- raporlar (belge 4.1 ve 4.2) — öğretmenin özel notu rapora girmez ---------- */
   var KIM = "Ayşe Öğretmen · 9 Aralık 2026";
-  function sonOkuma(o) { return o.son === 0 ? "Bugün" : o.son + " gün önce"; }
+  function sonOkuma(o) { return o.son === null ? "Henüz okumadı" : o.son === 0 ? "Bugün" : o.son + " gün önce"; }
   function dosyaAd(t) { var m = {ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u"}; return t.toLocaleLowerCase("tr").replace(/[çğıöşü]/g, function (c) { return m[c]; }).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   function gorevTab(gs, durumlu) { return gs.map(function (g) { var n = gorevSay(g); return [byId[g.kitap].ad, g.bas, g.son + " " + g.ay].concat(durumlu ? [DURUM[g.durum[durumlu]]] : [n[0] + " / " + n[1], {y: Math.round(n[0] / n[1] * 100)}]); }); }
   /* süzgeç (belge 4.5): f = {bas, son, tip, beceri, kim}; kitap bitirme tarihi ve görevin verildiği gün esas alınır */
@@ -5974,6 +6067,7 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
   var govde = document.getElementById("ko-govde"), sekmeler = document.getElementById("ko-sekmeler"), sinifSec = document.getElementById("ko-sinif"), toast = document.getElementById("ko-toast");
   sinifSec.innerHTML = Object.keys(SINIF).map(function (s) { return '<option value="' + s + '">' + s + " sınıfı</option>"; }).join("") + '<option value="an">Papatyalar (5–6 yaş)</option>';
   function ciz(odak) {
+    canla();
     if (S.sinif === "an") { sekmeler.innerHTML = ""; sinifSec.value = "an"; govde.innerHTML = cizAn(); return; }
     sekmeler.innerHTML = SEKME.map(function (s) { return '<button type="button" role="tab" aria-selected="' + (S.sekme === s[0]) + '" data-sekme="' + s[0] + '">' + s[1] + "</button>"; }).join("");
     sinifSec.value = S.sinif;
@@ -5983,9 +6077,9 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
   function sekme(ad) { S.sekme = ad; if (ad !== "ogrenci") S.ogrenci = null; if (ad !== "harita") S.hucre = null; if (ad !== "gorev") S.gorev = null; ciz(); yukari(); }
   function yukari() { var pc = document.getElementById("page-content"); if (pc) pc.scrollTop = 0; window.scrollTo(0, 0); }
   var toastZ;
-  function bildir(metin, geriAl) {
-    toast.innerHTML = "<span>" + esc(metin) + "</span>" + (geriAl ? '<button type="button" class="ko-link" id="ko-geri-al">Geri al</button>' : "");
-    toast.hidden = false; clearTimeout(toastZ); toastZ = setTimeout(function () { toast.hidden = true; }, geriAl ? 8000 : 3500);
+  function bildir(metin, geriAl, ogrKitap) {
+    toast.innerHTML = "<span>" + esc(metin) + "</span>" + (geriAl ? '<button type="button" class="ko-link" id="ko-geri-al">Geri al</button>' : "") + (ogrKitap ? '<button type="button" class="ko-link" data-ogr-ac="' + ogrKitap + '">Öğrenci ekranında aç</button>' : "");
+    toast.hidden = false; clearTimeout(toastZ); toastZ = setTimeout(function () { toast.hidden = true; }, geriAl ? 12000 : 3500);
     if (geriAl) document.getElementById("ko-geri-al").onclick = function () { geriAl(); toast.hidden = true; };
   }
   function ata() {
@@ -5994,13 +6088,14 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
     var deniz = kime.indexOf("3-A-0") >= 0 && window.KP_OGRETMEN;      /* demo öğrencisi: görev öğrenci ekranına da düşer */
     if (deniz) window.KP_OGRETMEN.gorevEkle({id: g.id, kitap: k.id, is: IS[k.tip], veren: "Ayşe Öğretmen", son: g.son});
     S.ata = yeniAta(); S.sekme = "gorev"; S.gorev = g.id; ciz(); yukari();
-    bildir("“" + k.ad + "” " + kime.length + " öğrenciye atandı." + (deniz ? " Deniz Yılmaz’ın öğrenci ekranında da görünür." : ""), function () {
+    bildir("“" + k.ad + "” " + kime.length + " öğrenciye atandı." + (deniz ? " Deniz Yılmaz’ın öğrenci ekranına da düştü." : " Öğrenci ekranı Deniz Yılmaz’a (3-A) ait; bu ödev orada görünmez."), function () {
       GOREV.splice(GOREV.indexOf(g), 1); if (deniz) window.KP_OGRETMEN.gorevSil(g.id); S.gorev = null; ciz(); bildir("Görev geri alındı.");
-    });
+    }, deniz ? k.id : null);
   }
   kok.addEventListener("click", function (e) {
     var t = e.target.closest ? e.target.closest("button,[data-ogr]") : null; if (!t || t.disabled) return;
     var d = t.dataset;
+    if (d.ogrAc) { toast.hidden = true; window.GORUNUM("ogrenci"); window.KP_AC(d.ogrAc); return; }
     if (d.sekme) return sekme(d.sekme);
     if (d.ogr) { S.sekme = "ogrenci"; S.ogrenci = d.ogr; S.hucre = null; S.gorev = null; ciz(); return yukari(); }
     if ("geri" in d) { S.ogrenci = null; return ciz(); }
@@ -6049,9 +6144,10 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
   }
   rolBtn.addEventListener("click", function () { rol(kok.hidden); });
   ilkGorevler();
-  ogrenci("3-A-0").veli = [{tarih: "7 Aralık", metin: "Deniz bu hafta “Kırmızı Şemsiyeli Sincap”ı okuyor. Okuduğu bölümü size kendi cümleleriyle anlatmasını isterseniz çok faydası olur."}];
+  if (!BOS) ogrenci(DENIZ).veli = [{tarih: "7 Aralık", metin: "Deniz bu hafta “Kırmızı Şemsiyeli Sincap”ı okuyor. Okuduğu bölümü size kendi cümleleriyle anlatmasını isterseniz çok faydası olur."}];
   window.KO_ROL = rol;
   window.KO_BILDIRIM = function () {
+    canla();
     return Object.keys(SINIF).map(function (s) {
       var dk = SINIF[s].filter(function (o) { return uyarilar(o).length; });
       return {sinif: s, dikkat: dk.length, adlar: dk.slice(0, 3).map(function (o) { return o.ad; }).join(", ") + (dk.length > 3 ? " ve " + (dk.length - 3) + " öğrenci" : ""),
@@ -6065,6 +6161,7 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
       [KITAP, okunabilir].forEach(function (l) { var i = l.map(function (k) { return k.id; }).indexOf(id); if (a) { if (i >= 0) l.splice(i, 1); } else if (i < 0 && byId[id] && (l === KITAP || sorular(byId[id]).length)) l.unshift(byId[id]); });
     },
     performans: function () {
+      canla();
       var r = {}; function al(id) { return r[id] || (r[id] = {n: 0, puan: 0, at: 0, tam: 0}); }
       Object.keys(SINIF).forEach(function (s) { SINIF[s].forEach(function (o) { o.okunan.forEach(function (x) { var a = al(x.kitap); a.n++; a.puan += x.puan; }); }); });
       GOREV.forEach(function (g) { var n = gorevSay(g), a = al(g.kitap); a.tam += n[0]; a.at += n[1]; });
@@ -6072,23 +6169,24 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
     }
   };
   window.KO_OZET = function () {      /* okul yönetimi paneli: sınıf başına toplamlar, öğrenci adı gitmez */
-    var r = {};
+    var r = {}; if (BOS) return r;       /* okul paneli sıfırlanmaz, kendi örnek verisini gösterir */
+    canla();
     Object.keys(SINIF).forEach(function (s) {
       var l = SINIF[s], gs = GOREV.filter(function (g) { return g.sinif === s; }), c = {n: l.length, okuyan: 0, dk: 0, tamam: 0, verilen: 0, gorev: gs.length, beceri: {}, risk: {okuma: 0, anlama: 0, gorev: 0, toplam: 0}};
       BECERI.forEach(function (b) { c.beceri[b] = [0, 0]; });
       l.forEach(function (o) {
-        var a = o.son >= 14, b = anlama(o) < 50, g = gecikenSayisi(o) >= 2;
+        var a = o.son >= 14, an = anlama(o), b = an !== null && an < 50, g = gecikenSayisi(o) >= 2;
         if (o.gun) c.okuyan++; c.dk += o.gun * 11;
         if (a) c.risk.okuma++; if (b) c.risk.anlama++; if (g) c.risk.gorev++; if (a || b || g) c.risk.toplam++;
         BECERI.forEach(function (x) { c.beceri[x][0] += o.beceri[x][0]; c.beceri[x][1] += o.beceri[x][1]; });
       });
       gs.forEach(function (g) { var n = gorevSay(g); c.tamam += n[0]; c.verilen += n[1]; });
-      c.anlama = Math.round(l.reduce(function (t, o) { return t + anlama(o); }, 0) / l.length);
+      c.anlama = ort(l.map(anlama));
       r[s] = c;
     });
     return r;
   };
-  window.KO_VELI = function () { return ogrenci("3-A-0").veli.slice(0, 3); };      /* veli paneli: yalnız veliye gönderilenler; özel not (o.not) gitmez */
+  window.KO_VELI = function () { return (ogrenci(DENIZ).veli || []).slice(0, 3); };      /* veli paneli: yalnız veliye gönderilenler; özel not (o.not) gitmez */
 })();
 
 (function () {
@@ -6191,7 +6289,7 @@ window.SESLI=["Anneler Günü", "Canım Kardeşim", "Duyarlı Selim", "Hazır M�
   function sinirla(x, a, b) { return Math.max(a, Math.min(b, Math.round(x))); }
   /* [kampüs, şube, öğretmen, mevcut, taban anlama, katılım] */
   var SUBE = [["Merkez", "1-A", "Selin Ö.", 18, 71, 88], ["Merkez", "1-B", "Hakan Ö.", 17, 66, 79], ["Merkez", "2-A", "Derya Ö.", 20, 74, 91], ["Merkez", "2-B", "Murat Ö.", 19, 63, 68],
-    ["Merkez", "3-A", "Ayşe Ö.", 12], ["Merkez", "3-B", "Ayşe Ö.", 12], ["Merkez", "4-A", "Burak Ö.", 21, 69, 76], ["Merkez", "4-B", "Gamze Ö.", 20, 58, 60],
+    ["Merkez", "3-A", "Ayşe Ö.", 12, 69, 83], ["Merkez", "3-B", "Ayşe Ö.", 12, 64, 75], ["Merkez", "4-A", "Burak Ö.", 21, 69, 76], ["Merkez", "4-B", "Gamze Ö.", 20, 58, 60],
     ["Sahil", "1-A", "Esra Ö.", 16, 68, 84], ["Sahil", "2-A", "Onur Ö.", 18, 70, 82], ["Sahil", "3-A", "Pelin Ö.", 17, 65, 73], ["Sahil", "4-A", "Cem Ö.", 19, 61, 55]];
   var F = {kampus: "hepsi", duzey: "hepsi", donem: 2};
   function veri() {
@@ -7492,7 +7590,7 @@ window.AN_SES = {
   $("an").addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "an-cevap") kapiDene(); });
 
   /* öğretmen, veli ve okul panellerine özet. İlk çocuk (Arya) bu oturumdaki gerçek etkinliklerden, diğerleri kurgusal. goz: {beceri: [kendi başına, ipucuyla]} */
-  var GRUP = [["Bora", 14, "321203"], ["Ceren", 21, "333332"], ["Doruk", 7, "210100"], ["Eylül", 18, "323312"], ["Güneş", 10, "102210"], ["Kuzey", 0, ""], ["Lara", 15, "231223"]];
+  var GRUP = [["Bora", 14, "321203"], ["Ceren", 21, "333332"], ["Doruk", 7, "210100"], ["Eylül", 18, "323312"], ["Güneş", 10, "102210"], ["Kuzey", 0, ""], ["Lara", 15, "231223"]].map(function (g) { return window.PROTO_BOS ? [g[0], 0, ""] : g; });
   window.AN_OZET = function () {
     var c = {ad: "Arya", durak: 0, biten: 0, goz: {}, kayit: [], hikaye: []};
     BECERI.forEach(function (b) { c.goz[b] = [0, 0]; }); Object.keys(S.goz).forEach(function (k) { c.goz[S.goz[k].b][S.goz[k].ilk ? 0 : 1]++; });
@@ -7503,6 +7601,24 @@ window.AN_SES = {
   window.AN_SUS = function () { kayitBirak(); sus(); };
   if (/[?&#]anaokulu\b/.test(location.search + location.hash)) window.GORUNUM("anaokulu");
   else if (["veli", "okul"].indexOf($("ky-rol").value) >= 0) window.GORUNUM($("ky-rol").value);   /* bu paneller özet verisini bekliyordu */
+})();
+
+/* Prototip verisi: durum bellekte tutulduğu için sıfırlama, sayfayı istenen başlangıçla yeniden açar (?bos = boş prototip). Açık olan görünüm korunur. */
+(function () {
+  "use strict";
+  var d = document.getElementById("pv"), ac = document.getElementById("pv-ac");
+  ac.addEventListener("click", function () {
+    document.getElementById("pv-durum").textContent = window.PROTO_BOS ? "Şu an boş prototiptesin." : "Şu an örnek verilerle çalışıyorsun.";
+    d.showModal();
+  });
+  d.addEventListener("click", function (e) {
+    if (e.target === d) return d.close();
+    var b = e.target.closest("[data-pv]"); if (!b) return;
+    var t = b.getAttribute("data-pv"); if (!t) return d.close();
+    var rol = document.getElementById("ky-rol").value, p = (t === "bos" ? ["bos"] : []).concat(rol === "ogrenci" ? [] : [rol]), yeni = location.pathname + (p.length ? "?" + p.join("&") : "");
+    d.close();
+    if (location.pathname + location.search === yeni) { if (location.hash) history.replaceState(null, "", yeni); location.reload(); } else location.href = yeni;
+  });
 })();
 
 </script>
