@@ -3865,7 +3865,7 @@ body:has(#kp[hidden]) .pv-ac{left:12px}
 <button type="button" class="kp-rol" id="kp-rol" aria-pressed="false">👩‍🏫 Öğretmen paneli</button>
 <div id="ko" class="ko" hidden>
   <div class="ko-ust">
-    <div><span class="kp-taslak">TASLAK</span><h1>Okuma · Öğretmen paneli</h1><p>Ayşe Öğretmen · kurgusal sınıf verisi</p></div>
+    <div><span class="kp-taslak">TASLAK</span><h1>Okuma · Öğretmen paneli</h1><p>Ayşe Tezcan · kurgusal sınıf verisi</p></div>
     <label class="ko-sinif-sec">Sınıf <select id="ko-sinif" class="ko-girdi"></select></label>
   </div>
   <div class="ko-sekmeler" id="ko-sekmeler" role="tablist" aria-label="Öğretmen paneli bölümleri"></div>
@@ -7843,7 +7843,7 @@ Object.assign(window.LV_SES,{"Bir oyun seç!": "477c02931c6b", "Hepsi doğru kut
   V.VELI_KATKI = {"g-canta": "Üç akşam üst üste kendi hazırladı.", "g-disfirca": ""};
 
   /* ---------- okul ve merkez ---------- */
-  V.SINIF = [["Ana 5-A", "Anaokulu", "Seda Yurt", 18], ["1-A", "İlkokul", "Burak Tunç", 22], ["1-B", "İlkokul", "Aslı Gür", 21], ["2-A", "İlkokul", "Pelin Ateş", 23], ["2-B", "İlkokul", "Onur Sezer", 22], ["3-A", "İlkokul", "Gül Erdem", 24], ["3-B", "İlkokul", "Hakan Usta", 23], ["4-A", "İlkokul", "Derya Bal", 25]].map(function (x, i) {
+  V.SINIF = [["Ana 5-A", "Anaokulu", "Seda Yurt", 18], ["1-A", "İlkokul", "Burak Tunç", 22], ["1-B", "İlkokul", "Aslı Gür", 21], ["2-A", "İlkokul", "Pelin Ateş", 23], ["2-B", "İlkokul", "Onur Sezer", 22], ["3-A", "İlkokul", "Ayşe Tezcan", 24], ["3-B", "İlkokul", "Hakan Usta", 23], ["4-A", "İlkokul", "Derya Bal", 25]].map(function (x, i) {
     var guc = [-.12, -.06, .02, .05, -.1, 0, .06, .1][i], c = {ad: x[0], kademe: x[1], ogrt: x[2], n: x[3], b: {}, gozlem: [88, 91, 64, 82, 41, 79, 93, 76][i], etkinlik: [14, 12, 9, 13, 5, 12, 15, 11][i], ogrenci: [94, 90, 81, 88, 59, 87, 91, 84][i], veli: [78, 66, 52, 61, 33, 58, 63, 47][i]};
     V.BECERI.forEach(function (b) { c.b[b.id] = Math.round(100 * Math.max(.08, Math.min(.93, (EGILIM[b.id] - 1.05) / 2.2 + guc + (r() - .5) * .16))); });
     return c;
@@ -8191,7 +8191,7 @@ Object.assign(window.LV_SES,{"Bir oyun seç!": "477c02931c6b", "Hepsi doğru kut
   /* ---------- öğretmen ---------- */
   function ogretmen() {
     var S = [["sinif", "Sınıflarım"], ["plan", "Haftalık plan"], ["kutup", "Etkinlik kütüphanesi"], ["gozlem", "Gözlem girişi"], ["gorev", "Görev takibi", V.KANIT.length], ["rapor", "Sınıf raporu"], ["veli", "Veli paylaşımı"]];
-    kok.innerHTML = band("Livibu öğretmen paneli", "Gül Erdem, 3-A sınıfı, " + V.OGR.length + " öğrenci") + sekmeler(S, P.ogr, "os") + '<div class="lv-g">' + {sinif: sinif, plan: plan, kutup: kutup, gozlem: gozlem, gorev: takip, rapor: sinifR, veli: veliP}[P.ogr]() + "</div>";
+    kok.innerHTML = band("Livibu öğretmen paneli", "Ayşe Tezcan, 3-A sınıfı, " + V.OGR.length + " öğrenci") + sekmeler(S, P.ogr, "os") + '<div class="lv-g">' + {sinif: sinif, plan: plan, kutup: kutup, gozlem: gozlem, gorev: takip, rapor: sinifR, veli: veliP}[P.ogr]() + "</div>";
   }
   function sinif() {
     if (P.kisi != null) return kisi(V.OGR[P.kisi]);
@@ -8260,8 +8260,8 @@ Object.assign(window.LV_SES,{"Bir oyun seç!": "477c02931c6b", "Hepsi doğru kut
   /* ---------- veli ---------- */
   function veli() {
     var yap = Object.keys(D.gorev).filter(function (k) { return D.gorev[k] === 2; }), ev = Object.keys(V.GER).filter(function (k) { return V.GER[k].yer === "Ev" && D.gorev[k] !== 2; }), a = analiz(D); ev.sort(function (x, y) { return (y === a.oner) - (x === a.oner); });
-    kok.innerHTML = band("Deniz’in gelişimi", "3-A sınıfı, öğretmeni Gül Erdem") + '<div class="lv-g lv-veli">' +
-      kart("Öğretmenimin gözlemi", '<ul class="lv-not lv-mektup">' + V.VELI.filter(function (m) { return !m.kim || m.kim === D.ad; }).slice(0, 2).map(function (m) { return "<li><p>" + esc(m.metin) + "</p><small>Gül Erdem, " + m.ne + "</small></li>"; }).join("") + "</ul>") +
+    kok.innerHTML = band("Deniz’in gelişimi", "3-A sınıfı, öğretmeni Ayşe Tezcan") + '<div class="lv-g lv-veli">' +
+      kart("Öğretmenimin gözlemi", '<ul class="lv-not lv-mektup">' + V.VELI.filter(function (m) { return !m.kim || m.kim === D.ad; }).slice(0, 2).map(function (m) { return "<li><p>" + esc(m.metin) + "</p><small>Ayşe Tezcan, " + m.ne + "</small></li>"; }).join("") + "</ul>") +
       kart("Çocuğumun gelişimi", '<p class="lv-kucuk">Bu bir not değildir. Çubuk, çocuğunuzun işi ne kadar kendi başına yaptığını gösterir.</p><ul class="lv-vbec">' + V.BECERI.map(function (b) { var s = V.alan(D, b.id); return "<li>" + V.bIk(b.id) + "<b>" + b.ad + "</b>" + basamak(s) + rozetS(s, ["Henüz gözlem yok", "Hatırlatınca yapıyor", "Kısmen kendi yapıyor", "Kendi başına yapıyor", "Her yerde uyguluyor"][s]) + "</li>"; }).join("") + "</ul>") +
       '<div class="lv-iki"><div>' + kart("Bu hafta neler öğrendi?", '<ul class="lv-hafta">' + Object.keys(V.BITEN).map(function (k) { var e = V.ETK[k]; return "<li>" + V.xIk("e:" + k) + "<span><b>" + e.ad + "</b><small>" + V.kazAd(e.kaz) + "</small></span></li>"; }).join("") + yap.map(function (k) { return "<li>" + V.xIk("g:" + k) + "<span><b>" + esc(V.GER[k].ad) + "</b><small>" + V.kazAd(V.GER[k].kaz) + "</small></span></li>"; }).join("") + "</ul>") +
       kart("Gelişim yolculuğum", '<p class="lv-kucuk">Geçen dönemden bu döneme değişen alanlar.</p><ul class="lv-yolc">' + V.BECERI.filter(function (b) { return V.alan(D, b.id) > D.once[b.id]; }).map(function (b) { var s = V.alan(D, b.id); return "<li><b>" + b.kisa + "</b>" + rozetS(D.once[b.id]) + '<span aria-hidden="true">›</span><span class="lv-sr">bu dönem</span>' + rozetS(s) + "</li>"; }).join("") + "</ul>") + "</div><div>" +
@@ -8522,4 +8522,19 @@ header#main-header .mobile-menu-button.acik #menu-button{display:none!important}
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") durum(false); });
   window.matchMedia("(min-width: 992px)").addEventListener("change", function (m) { if (m.matches) durum(false); });
 })();
-</script><!--/mobil-menu--></body></html>
+</script><!--/mobil-menu--><!--kisi--><script>
+/* Üst köşedeki ve yan menüdeki ad, seçilen görünümün hesabına göre değişir (01.01.2027, Sezgin). Kidabu (ky-rol), Livibu (lv-rol) ve Finibu (fn-rol) ortak. Adlar kurgusaldır. */
+(function () {
+  "use strict";
+  var AD = {ogrenci: "Deniz Yılmaz", anaokulu: "Arya Yılmaz", ogretmen: "Ayşe Tezcan", veli: "Murat Yılmaz", okul: "Ahmet Soylu", merkez: "Kerem Işık", icerik: "Ece Tunalı", kurum: "Nermin Aksu"},
+    resim = document.querySelector('#main-header .btn-card img[alt="Deniz Yılmaz"]'), ust = resim && resim.closest(".btn-card").querySelector(".font-bold"), yan = document.querySelector("#sidebar-contents .profile .text-base a");
+  function yaz() {
+    var s = document.getElementById("fn-rol") || document.getElementById(location.hash === "#livibu" ? "lv-rol" : "ky-rol"), ad = s && AD[s.value];
+    if (!ad) return;
+    if (ust) ust.textContent = ad; if (yan) yan.textContent = ad; if (resim) resim.alt = ad;
+  }
+  function sonra() { setTimeout(yaz, 0); }
+  ["change", "click"].forEach(function (o) { document.addEventListener(o, sonra); }); window.addEventListener("hashchange", sonra);
+  yaz();
+})();
+</script><!--/kisi--></body></html>
